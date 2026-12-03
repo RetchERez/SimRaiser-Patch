@@ -5,16 +5,35 @@ December 3, 2026
 RELEASE IDENTIFICATION
 Clean unheadered ActRaiser (USA): CRC32 EAC3358D
 Base SHA-1: E8365852CC20178D42C93CD188A7AE9AF45369D7
-Final ROM CRC32: BC8CC637
+Final ROM CRC32: D9FD2C31
 Final ROM SHA-256:
-cd9797a766f246c1e0f37d0cbd6867d2f6b22d84e7171147d671156919db3127
+a7a1a05062e54c56912390d119b6e3956c8ff2255006ef2165f709dcd8785a6b
 IPS SHA-256:
-92c732c91b3f4ed5c7faf84cdf26c13434d8ac03852ceecc8990a36a77a4c30e
+a96fea70003d49fc723a739f332136148a899aeed68154b5425a5e06ebcb5302
 
 The release ZIP contains exactly README.txt and patch_only/simraiser_v1_0.ips.
 No commercial ROM, downloaded save, emulator state or emulator is published.
 No Lua is needed to play. Lua was used only for emulator test instrumentation
 and controller automation. The source/build repository remains private.
+
+FINAL UI REFRESH
+The current ROM adds a small SELECT = BUILD hint at the bottom right in
+free SIM. It hides in Build Mode, native menus, dialogue and pickers, and
+returns on exit. The SP text program now terminates before its removed row;
+old literal blanks could wrap over the B in BUILD MODE.
+
+Fresh on the current exact ROM: six controller hint/ownership checks, six
+planner groups, 56 focused Angel/preview cases, 145 NMI cases, actual native
+Save/cold Continue/reentry and a read-only 2,300-frame ownership monitor
+with zero modal hint violations. Portable rebuild and IPS roundtrip match.
+Relative to the preceding tested ROM only 817 bytes change: 803 custom
+planner bytes, ten native HUD-string bytes, and four header-checksum bytes.
+All other story/action/settlement/roads/AI/save bytes remain unchanged.
+
+ALL media is freshly captured from this updated ROM: seven native 256x224
+PNG screenshots and a ten-second 256x224/10fps GIF. Every retained GIF frame
+matches its new raw game capture. Aitos/Northwall screenshots cold-load
+native SRAM before new town entry; earlier screenshots are not reused.
 
 FINAL CORRECTIONS
 - Restored the original twelve-cell road loop around each town's temple.
@@ -25,7 +44,11 @@ FINAL CORRECTIONS
 - Corrected a processor-flag error in demolition confirmation: vacant homes
   clear immediately; occupied homes require a deliberate hold in every slot.
 
-EXACT FINAL-ROM CHECKS IN MESEN 2.1.1
+PREVIOUS COMPLETE VALIDATION IN MESEN 2.1.1
+The following broader campaign results retain their original recorded ROM
+hashes. They are carried forward by the byte-scope audit, not relabelled as
+fresh full-campaign playthroughs. Planner/56-focused/145-NMI groups were
+also freshly repeated on this update.
 - Six planner groups: controls, compact/contextual HUD, tool previews,
   placement reasons, natural road artwork, empty-house/route/growth behavior.
 - 574 food capacity, eligibility, ABI and purity cases.

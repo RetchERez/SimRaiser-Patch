@@ -7,3 +7,6 @@ walking villager and settlement 2->6. No gameplay edits during recording.
 Fillmore setup derives from a disclosed assisted Act I seed; Aitos/Northwall
 are controller-derived online-save branches with checkpoint retries.
 Native disasters/enemy attacks remain active. No audio is encoded in GIF.
+
+All media refreshed from the SELECT = BUILD hint ROM.
+ROM SHA-256: a7a1a05062e54c56912390d119b6e3956c8ff2255006ef2165f709dcd8785a6b
