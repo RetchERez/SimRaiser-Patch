@@ -1,0 +1,70 @@
+SIMRAISER v1.0 - TESTING STATUS
+By Retch
+Updated December 3, 2026
+
+STATUS
+v1.0 is published. It has substantial emulator testing, but is not certified
+as a complete unassisted campaign or as having every quest verified.
+No ROM or patch changes were made during this additional testing.
+
+Tested ROM SHA-256:
+d8b58640331fbc82ecdb409658ff29ebebde97aa938f2ba2551bd9bec1188c93
+Release ZIP SHA-256:
+852bcb0928aad65f837623f7fa61535a4855908248189ca0baca63bab684303a
+
+ADDITIONAL ONLINE-SAVE TESTING IN MESEN
+Three distinct original-game battery saves load via native Continue.
+Original downloaded saves remain unchanged. Their authors' cheat histories
+are unknown; inherited quest completion is not newly earned coverage.
+
+- Both completed-campaign saves enter all six towns through Observe People
+  and retain their existing residents, structures, food and unlocks.
+- Marahna: a controller-built road and vacant home receive a visible walking
+  villager; population rises 158 to 166 and arrival sound reaches the APU.
+- Native Progress Log save, cold Continue and town reentry preserve edits,
+  occupancy, decorations, inventory and campaign data.
+- Aitos: controller-built roads seal the remaining lair, trigger native
+  dialogue and request Act II. Native action-stage entry and controls pass.
+- Kasandora: remove 11 food buildings, replace one six-resident home with an
+  eight-resident home, and add 24 more homes. Twenty-five natural arrivals
+  reach 702 with zero food/support. The native event grants the Ancient
+  Tablet; acknowledgement returns to free control without a duplicate gift.
+
+The town/save/story evidence audit passes 38/38 checks.
+
+ENDGAME
+All six Death Heim rematches were defeated with actual controller input,
+native resources and retries from our own earned emulator checkpoints.
+Tanzra was entered. This does not constitute a fresh full campaign.
+
+A SEPARATE health-assisted run defeated both Tanzra forms and reached the
+six-town epilogue, credits and THE END. Exactly one intervention restored
+current Master HP from 1 to the existing native maximum 23 before the fight.
+The fight finished at 14 HP. No enemy HP, CPU, maps, progression or ending
+flags changed. This verifies ending flow, not an unassisted ending.
+A separate 52-check artifact audit verifies these recorded endgame results.
+
+REMAINING GAPS AND CONSTRAINTS
+- Aitos Act II stage/boss completion and Northwall Act I/II completion have
+  not been verified from these incomplete online saves.
+- Northwall controller testing reached both ice caves, moving platforms,
+  the sliding cube and upper stairs. Its boss and first Observe People
+  handoff were not reached.
+- Early Bloodpool Teddy/Music, Kasandora Herb/Pyramid and Marahna Tablet
+  quest chains were not replayed by these late-save tests.
+- A complete unassisted campaign and long-term balance remain unverified.
+- With the old Kasandora save's population of 508, adding only eight-person
+  households stops at 700 under the 706 food-free ceiling. Replacing an
+  older six-person home with an eight-person home allowed 702 without food.
+  Do not assume every starting population crosses this threshold without
+  an upgrade or food.
+- A legacy ZSNES state lacked battery SRAM and was not imported. Duplicate
+  mirrors provide no extra distinct-save coverage.
+
+SOURCE SAVES
+https://www.zophar.net/savestates/snes/actraiser.html
+https://patpend.net/savegame/snes-srm.shtml
+https://www.darrenstruthers.net/SNES_ROMS/
+
+The release ZIP still contains only README.txt and patch_only/ IPS.
+No commercial ROM, downloaded save or emulator state is published here.
