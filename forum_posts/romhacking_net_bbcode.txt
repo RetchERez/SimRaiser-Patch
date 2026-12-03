@@ -1,38 +1,17 @@
-[b]SimRaiser v1.0 - ActRaiser (USA) city-planning hack[/b]
-By Retch
+SimRaiser gives you direct control over ActRaiser's town building while the Angel independently patrols and fights monsters.
 
-You plan the town while the Angel independently patrols and fights.
+[b]Build your town[/b]
 
-[b]Features[/b]
-- Place free roads, empty houses, native production buildings, unlocked bridges, trees and rocks.
-- Separate free cursor and camera, with green/red placement previews.
-- Natural road corners, junctions and crossings; the original temple road loop is present.
-- Villagers walk along connected roads and move into empty houses at the hourglass. The native arrival sound plays.
-- Food supports larger populations; ordinary progression does not require food placement.
-- Native miracles, offerings, story events and action stages remain part of the game.
+Place roads, empty houses, production buildings, unlocked bridges, trees and rocks. Construction is free. A separate cursor and camera let you plan freely, while green/red previews show whether a building fits. Roads form corners, junctions and crossings, and each temple starts with its original road loop.
+
+[b]People and progression[/b]
+
+New houses start empty. At the hourglass, available villagers walk along connected roads and move into them, increasing the population with the original arrival sound. Food buildings support larger populations but are optional for ordinary progression.
+
+Monster lairs can be sealed once the town has at least 10 residents and a temple-connected road reaches the lair's area. Native miracles, offerings, story events and action stages remain part of the game.
 
 [b]Controls[/b]
-A small SELECT = BUILD hint on the town screen shows how to start.
-Select or the native Build menu opens Build Mode. D-pad moves, L/R chooses a tool, A places it, B goes back. Hold A to paint roads; occupied-home demolition requires a short hold.
 
-[b]Patching[/b]
-Apply the IPS to your own clean unheadered ActRaiser (USA), CRC32 EAC3358D. No gameplay Lua is required. Keep the IPS in patch_only/ to avoid accidental double patching. The download contains only the patch and README.txt.
+Press SELECT to enter Build Mode. Use the D-pad to move, L/R to choose a tool, A to place it and B to go back. Hold A to paint roads. To remove an occupied house, choose the clearing tool and briefly hold A. An on-screen SELECT = BUILD hint shows how to begin.
 
-[b]Testing[/b]
-Tested in Mesen with controller-driven settlement, save/reload, story and action checks, including a normal-resource ending using earned checkpoint retries. Some diagnostic prerequisites are seeded. This is not a claim of a single uninterrupted campaign or perfect Angel defense. Exact scope is documented on GitHub.
-
-[b]Download v1.0[/b]
-[url=https://github.com/RetchERez/SimRaiser-Patch/releases/tag/v1.0]GitHub release - IPS and README[/url]
-[url=https://github.com/RetchERez/SimRaiser-Patch/blob/main/TESTING.txt]Testing notes[/url]
-
-[b]10-second native-resolution demonstration[/b]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/simraiser_v1_0_building_10s.gif?v=1.0-hint[/img]
-
-[b]Screenshots[/b]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/01_fillmore_temple.png?v=1.0-hint[/img]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/02_connected_road.png?v=1.0-hint[/img]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/03_green_house_preview.png?v=1.0-hint[/img]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/04_new_empty_home.png?v=1.0-hint[/img]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/05_settled_home.png?v=1.0-hint[/img]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/06_aitos_town.png?v=1.0-hint[/img]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/07_northwall_town.png?v=1.0-hint[/img]
+For ActRaiser (USA). No gameplay Lua script is required. Full controls and patching instructions are included in the README.
