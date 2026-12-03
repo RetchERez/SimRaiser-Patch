@@ -1,0 +1,37 @@
+[b]SimRaiser v1.0: build your own ActRaiser towns[/b]
+By Retch
+
+You plan the town while the Angel independently patrols and fights.
+
+[b]Features[/b]
+- Place free roads, empty houses, native production buildings, unlocked bridges, trees and rocks.
+- Separate free cursor and camera, with green/red placement previews.
+- Natural road corners, junctions and crossings; the original temple road loop is present.
+- Villagers walk along connected roads and move into empty houses at the hourglass. The native arrival sound plays.
+- Food supports larger populations; ordinary progression does not require food placement.
+- Native miracles, offerings, story events and action stages remain part of the game.
+
+[b]Controls[/b]
+Select or the native Build menu opens Build Mode. D-pad moves, L/R chooses a tool, A places it, B goes back. Hold A to paint roads; occupied-home demolition requires a short hold.
+
+[b]Patching[/b]
+Apply the IPS to your own clean unheadered ActRaiser (USA), CRC32 EAC3358D. No gameplay Lua is required. Keep the IPS in patch_only/ to avoid accidental double patching. The download contains only the patch and README.txt.
+
+[b]Testing[/b]
+Tested in Mesen with controller-driven settlement, save/reload, story and action checks, including a normal-resource ending using earned checkpoint retries. Some diagnostic prerequisites are seeded. This is not a claim of a single uninterrupted campaign or perfect Angel defense. Exact scope is documented on GitHub.
+
+[b]Download v1.0[/b]
+[url=https://github.com/RetchERez/SimRaiser-Patch/releases/tag/v1.0]GitHub release - IPS and README[/url]
+[url=https://github.com/RetchERez/SimRaiser-Patch/blob/main/TESTING.txt]Testing notes[/url]
+
+[b]10-second native-resolution demonstration[/b]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/simraiser_v1_0_building_10s.gif[/img]
+
+[b]Screenshots[/b]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/01_fillmore_temple.png[/img]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/02_connected_road.png[/img]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/03_green_house_preview.png[/img]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/04_new_empty_home.png[/img]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/05_settled_home.png[/img]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/06_aitos_town.png[/img]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/07_northwall_town.png[/img]

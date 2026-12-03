@@ -29,7 +29,10 @@ BUILDING AND PEOPLE
 The camera stays with the planner, and does not follow the Angel.
 Place roads, empty homes, native production buildings, bridges, trees
 and rocks. Green/red previews show whether the selected item fits.
-Roads connect to neighboring roads and structures. Water and the temple
+Road artwork joins neighboring roads and bridge ends; buildings sit beside it.
+Logical road access still reaches adjacent homes. Each town starts with the
+original road loop around its temple; saved edits to that loop are preserved.
+Water and the temple
 are protected. Bridges require the native regional unlock and crossing.
 Destroyed building sites can be rebuilt without a separate bulldoze step.
 
@@ -47,7 +50,7 @@ highest Master level. Productive native fields, wheat, windmills, workshops
 and livestock pens contribute; bridges and destroyed/stopped fields do not.
 Existing residents above a changed limit are retained.
 Food-free/full resident limits, respectively:
-Fillmore 698/922; Bloodpool 674/890; Kasandora 706/906;
+Fillmore 698/922; Bloodpool 674/890; Kasandora 708/906;
 Aitos 570/754; Marahna 410/538; Northwall 490/650.
 These are SimRaiser limits, not original-game maximum-population claims.
 Native discoveries, offerings, disputes, disasters and quest holds remain.
@@ -57,20 +60,23 @@ Existing homes retain their tier; clear/rebuild them to use a higher tier.
 Food-related optional offerings still need their relevant native targets.
 
 VERIFICATION
-Tested in Mesen 2.1.1 using controller-driven runs and isolated diagnostics:
-visible settlement and sound in all six towns; food-free Fillmore growth,
-lair rewards, bridge discovery and Act II entry; native story/offerings;
-road/bridge routes and cancellation; Save/Continue and older save payloads;
-controls, previews, HUD, Angel behavior and action-stage entry/controls.
-Some diagnostics set up prerequisites explicitly. This is not a claim of
-a complete unassisted six-town campaign or a verified ending playthrough.
-Extremely dense synthetic road/town layouts can briefly pause at growth
-cycles (about one second in the largest stress fixture).
+Tested in Mesen 2.1.1: construction and previews, natural road corners/joins,
+six-town starter loops, visible walking residents and native arrival sound,
+optional-food story thresholds, bridges/rivers, native menus and offerings,
+Angel combat/input, native Save/cold Continue and saved town edits.
+Controller runs verified Fillmore lair progression/Act II entry, Kasandora's
+food-free population of 708 and Tablet, Northwall Act I/first town/Sun/settlement/save, Aitos
+Act II clear/save/reentry, and Death Heim/Tanzra/epilogue/credits/THE END.
+Some earlier quests use explicitly seeded prerequisites; stage runs use
+earned checkpoint retries. This is not a single uninterrupted six-town
+playthrough or a guarantee of perfect defense or every possible layout.
+See TESTING.txt in the GitHub repository for exact scope and limitations.
+Very dense synthetic layouts can briefly pause at growth cycles.
 
 PATCHED ROM IDENTIFICATION
-CRC32: 6ACCAE7A
-SHA-256: d8b58640331fbc82ecdb409658ff29ebebde97aa938f2ba2551bd9bec1188c93
-IPS SHA-256: 6b45fdebee68ab0e710865ae7590388385b60107190828c1f565ee12c7824085
+CRC32: BC8CC637
+SHA-256: cd9797a766f246c1e0f37d0cbd6867d2f6b22d84e7171147d671156919db3127
+IPS SHA-256: 92c732c91b3f4ed5c7faf84cdf26c13434d8ac03852ceecc8990a36a77a4c30e
 
 This archive contains only the patch and this README. No game ROM, game
 save, emulator state, emulator or gameplay Lua script is included.
