@@ -12,6 +12,7 @@ You plan the town while the Angel independently patrols and fights.
 - Native miracles, offerings, story events and action stages remain part of the game.
 
 [b]Controls[/b]
+A small SELECT = BUILD hint on the town screen shows how to start.
 Select or the native Build menu opens Build Mode. D-pad moves, L/R chooses a tool, A places it, B goes back. Hold A to paint roads; occupied-home demolition requires a short hold.
 
 [b]Patching[/b]
@@ -25,13 +26,13 @@ Tested in Mesen with controller-driven settlement, save/reload, story and action
 [url=https://github.com/RetchERez/SimRaiser-Patch/blob/main/TESTING.txt]Testing notes[/url]
 
 [b]10-second native-resolution demonstration[/b]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/simraiser_v1_0_building_10s.gif[/img]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/simraiser_v1_0_building_10s.gif?v=1.0-hint[/img]
 
 [b]Screenshots[/b]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/01_fillmore_temple.png[/img]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/02_connected_road.png[/img]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/03_green_house_preview.png[/img]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/04_new_empty_home.png[/img]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/05_settled_home.png[/img]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/06_aitos_town.png[/img]
-[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/07_northwall_town.png[/img]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/01_fillmore_temple.png?v=1.0-hint[/img]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/02_connected_road.png?v=1.0-hint[/img]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/03_green_house_preview.png?v=1.0-hint[/img]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/04_new_empty_home.png?v=1.0-hint[/img]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/05_settled_home.png?v=1.0-hint[/img]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/06_aitos_town.png?v=1.0-hint[/img]
+[img]https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/main/media/screenshots/07_northwall_town.png?v=1.0-hint[/img]

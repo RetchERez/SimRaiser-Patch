@@ -16,6 +16,8 @@ Use native Progress Log/Continue. Older emulator save states are not a
 supported way to change ROM versions. Back up your existing game save.
 
 TOWN CONTROLS
+A small SELECT = BUILD hint appears at the bottom right during free town play.
+It hides while building or using native menus/dialogue.
 Select, or the native menu's Build command: enter/leave Build Mode.
 L+R together: backup Build Mode toggle.
 D-pad: move the separate cell cursor. L/R: choose an unlocked tool.
@@ -74,9 +76,9 @@ See TESTING.txt in the GitHub repository for exact scope and limitations.
 Very dense synthetic layouts can briefly pause at growth cycles.
 
 PATCHED ROM IDENTIFICATION
-CRC32: BC8CC637
-SHA-256: cd9797a766f246c1e0f37d0cbd6867d2f6b22d84e7171147d671156919db3127
-IPS SHA-256: 92c732c91b3f4ed5c7faf84cdf26c13434d8ac03852ceecc8990a36a77a4c30e
+CRC32: D9FD2C31
+SHA-256: a7a1a05062e54c56912390d119b6e3956c8ff2255006ef2165f709dcd8785a6b
+IPS SHA-256: a96fea70003d49fc723a739f332136148a899aeed68154b5425a5e06ebcb5302
 
 This archive contains only the patch and this README. No game ROM, game
 save, emulator state, emulator or gameplay Lua script is included.
