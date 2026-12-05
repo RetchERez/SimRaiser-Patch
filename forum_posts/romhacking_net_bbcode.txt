@@ -1,115 +1,90 @@
-[b]Build the town. Let the Angel defend it.[/b]
+[b]Build your own ActRaiser towns[/b]
 
-SimRaiser turns ActRaiser's simulation into a hands-on town-building game. You decide where roads, homes and other structures go while the Angel patrols and fights monsters on its own. Choose Standard to keep the original action stages, or Sim Only for a town-focused adventure without action stages.
+SimRaiser puts you in charge of town construction. Lay out streets, place homes and farms, and watch villagers move in while the Angel patrols and fights monsters. The original town stories guide you through all six regions.
 
-[b]Choose your edition[/b]
+[b]Choose your patch[/b]
 
-- [b]Standard:[/b] Keeps the original action stages.
-- [b]Sim Only:[/b] Use Purify Land instead of Fight. Normal level and town-story requirements still apply. Town introductions, discoveries, offerings and technology unlocks remain. The sixth Act II clear raises Death Heim and plays the Palace announcement. The final purification plays the native farewell tour and ending.
+[b]Standard[/b] keeps the original side-scrolling action stages. You play through each region's first stage, build up its town, and return for its second stage when the townspeople ask for help.
 
-Both editions include the same building tools and miracle-camera fix. Sim Only removes action combat and action-score bonuses; the Angel still earns growth credits, followed by peaceful growth after all four lairs are sealed. It changes difficulty and pacing, without bypassing town problems or food/capacity rules.
+[b]Sim Only[/b] lets you play the campaign without the action stages or boss fights. When an action stage becomes available, the Sky Palace menu offers [b]Purify Land[/b] in place of Fight. Select it to mark that stage cleared. Purify a region's first stage to open its town. From there, you build the settlement, seal lairs and solve the same town story problems to unlock its second stage.
 
-[b]What's new in v1.3[/b]
+Once you've cleared both stages in all six regions, Death Heim appears. Choose [b]Purify Land[/b] for Death Heim to play the original farewell and credits.
 
-- Fixed miracle and item targeting moving offscreen while the view stayed near the temple.
-- Fixed two Northwall lairs that could block progression. Build a connected road to the northwest lair's east edge and the eastern lair's south edge. Ten residents and the regular bridge unlock still apply.
-- When choosing a miracle location, use the D-pad to move the Angel/target. The camera now follows the target so you can see where you are aiming. Press B to confirm or Y to cancel.
-- Finishing or canceling targeting restores the separate free cursor view. Ordinary town play still has an autonomous Angel and a camera controlled by your cursor.
+[url=https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/v1.4/patch_only/simraiser_v1_4_standard.ips]Download Standard IPS[/url] | [url=https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/v1.4/patch_only/simraiser_v1_4_sim_only.ips]Download Sim Only IPS[/url]
+[url=https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.4/simraiser_v1_4_release.zip]Download both patches and README.txt[/url]
 
-Includes the v1.2 peaceful-town growth fix, BUILDINGS n/128 counter, clearer placement messages and all existing building tools. Homes, production buildings and bridges share 128 building slots per town. Roads, trees, rocks and the temple don't use these slots.
+[b]v1.4 changelog[/b]
 
-[b]Plan and build your own town[/b]
+- [b]Fixed the Purify Land label in Sim Only.[/b] Switching Sky Palace menu options now clears leftover letters, including the extra e that could show up in Purifye Land.
+- [b]Checked Sky Palace music.[/b] The theme played in Mesen at the opening, in the Purify menu and after returning from town.
 
-- Place roads, empty houses, production buildings, unlocked bridges, trees and rocks.
-- Build freely without spending SP. Miracles keep their original SP costs.
-- Move a separate cursor one cell at a time. The camera stays with your cursor instead of following the Angel.
-- Use green/red previews to see whether something can be placed. Houses need one clear square, while larger production buildings need four clear squares in a 2x2 area.
-- Create connected roads with straights, corners, junctions and crossings. Each temple starts with its original surrounding road loop.
-- Rebuild destroyed building sites without clearing the ruins first.
+[b]Also included from v1.3[/b]
 
-The town no longer places buildings for you. You choose the layout, and more native structures become available as the town progresses.
+- [b]Aim miracles and offerings on screen.[/b] The camera follows the target while you aim. Use the D-pad to move, B to confirm, or Y to cancel. Casting or canceling gives you your town cursor back.
+- [b]Reach the protected lairs in Northwall.[/b] Run a temple-connected road to the northwest lair's east edge and the eastern lair's south edge. The eastern approach still requires Northwall's bridge unlock.
 
-Rivers and the temple remain protected. Bridges require the town's normal technology unlock and a suitable crossing position. Move the cursor along the river until the preview turns green.
+[b]Plan the town and place buildings[/b]
 
-[b]Empty houses become living neighborhoods[/b]
+Start at the temple's original road loop and build out with straights, corners, intersections and crossings. Choose where the homes, production buildings, unlocked bridges, trees and rocks go. Building is free. Miracles use their original SP costs.
 
-Every new house starts empty. At the hourglass, available villagers walk from the temple along connected roads and move into vacant homes. Population increases when they arrive, with the original growth sound.
+Green placement previews show where an item fits. Red previews show blocked spots. A house needs one clear cell. A larger production building needs a clear 2x2 area. You can build directly over ruins. Rivers and the temple are protected, and bridges need the town's normal unlock and a suitable crossing.
 
-An isolated house will stay empty, so make sure its road connects back to the temple. While monster lairs remain open, moving in depends on growth credits earned by the Angel defeating monsters. Once all four lairs are sealed, peaceful growth can continue without those credits. Available housing, population capacity and the town's story conditions still apply, so a new house won't always fill straight away.
+[b]Build Mode controls[/b]
 
-Food buildings are optional for ordinary growth and progression. They let the town support more people and are needed to reach its full population potential.
+- [b]SELECT[/b] opens or closes Build Mode. The town menu also has a Build command.
+- [b]D-pad[/b] moves the cursor. The camera follows your cursor during town play.
+- [b]L / R[/b] cycles through available tools.
+- [b]A[/b] places the selected item. Hold A and move to paint roads.
+- [b]B[/b] leaves Build Mode. With the clearing tool selected, briefly hold A to remove an occupied home.
 
-[b]Growing a full town[/b]
+Look for [b]SELECT = BUILD[/b] on the town screen.
 
-With enough connected level-3 homes, productive food buildings and the town's problems resolved, the configured full population caps are:
+[b]Bring villagers into your town[/b]
 
-- [b]Fillmore:[/b] 922
-- [b]Bloodpool:[/b] 890
-- [b]Kasandora:[/b] 906
-- [b]Aitos:[/b] 754
-- [b]Marahna:[/b] 538
-- [b]Northwall:[/b] 650
+Every house starts empty. At the hourglass, villagers walk from the temple along connected roads and fill available homes. The population increases when they arrive, with the original arrival sound.
 
-These are SimRaiser's caps. Using all 128 slots doesn't automatically reach them; your mix of homes, production buildings and bridges matters. Level-3 homes hold eight residents. Existing lower-tier homes need to be cleared and rebuilt to use a newly unlocked tier.
+The Angel earns growth credits by defeating monsters while lairs are open. To seal a lair, bring the town to at least 10 residents and run a temple-connected road to the lair's area. After all four lairs are sealed, households can keep arriving as long as there are connected vacancies, room for the population, and no town story event holding up growth. Monsters and disasters can still damage your buildings.
 
-[b]Protect the town and seal monster lairs[/b]
+Food buildings let towns support more people. You can progress through the story without farms. Add productive food buildings when you're aiming for a town's full population.
 
-The Angel patrols and fights while you build. It can still get hit, and monsters or disasters can occasionally damage the town. You may need to repair roads or rebuild homes after an attack.
+[b]Building slots and population caps[/b]
 
-A monster lair can be sealed once the town has at least 10 residents and a road connected to the temple reaches the lair's area. You don't need an occupied house directly beside it. The original sealing events and rewards remain in use.
+The [b]BUILDINGS n/128[/b] counter tracks houses, production buildings and bridges. Empty homes count toward the limit. Roads, trees, rocks and the temple sit outside the building count.
 
-[b]The ActRaiser adventure continues[/b]
+Level-3 homes hold eight residents. Rebuild older homes to use the newly unlocked tier. Reaching the cap takes a mix of connected homes and food buildings, with the town's story problems resolved.
 
-Miracles, discoveries, offerings, dialogue and story events remain. Standard keeps the original action stages; Sim Only replaces their accepted completion with Purify Land. Build your settlements, help each region through its problems and continue the original adventure.
+- Fillmore [b]922[/b]
+- Bloodpool [b]890[/b]
+- Kasandora [b]906[/b]
+- Aitos [b]754[/b]
+- Marahna [b]538[/b]
+- Northwall [b]650[/b]
 
-[b]Controls[/b]
+[b]Install or update[/b]
 
-- [b]SELECT:[/b] Enter or leave Build Mode. The native menu also has a Build command.
-- [b]D-pad:[/b] Move the building cursor.
-- [b]L / R:[/b] Cycle through available tools and structures.
-- [b]A:[/b] Place the previewed item. Hold A to paint roads.
-- [b]B:[/b] Leave Build Mode.
-- [b]Clearing occupied homes:[/b] Choose the clearing tool and briefly hold A to confirm removal.
+Apply one IPS to your own clean, unheadered [b]ActRaiser (USA)[/b] ROM, CRC32 [b]EAC3358D[/b]. The two patches are complete editions. Start from the clean ROM each time you switch editions.
 
-A small [b]SELECT = BUILD[/b] hint appears during free town play so you can see how to begin. Native menus and dialogue keep their normal controls.
+Battery saves from v1.0 through v1.3 can carry over. Save through Progress Log and select Continue on the new build. If the ROM filename changes, copy or import the battery save under the matching name. [url=https://github.com/RetchERez/SimRaiser-Patch/blob/v1.4/README.txt]Read the installation and save guide[/url].
 
-[b]Installation and saves[/b]
+[b]See the town in action[/b]
 
-Apply one of patch_only/simraiser_v1_3_standard.ips or patch_only/simraiser_v1_3_sim_only.ips to your own clean, unheadered ActRaiser (USA) ROM.
+Both v1.3 building demos run 10 seconds at native 256 x 224. Each shows road placement, a new house and the first resident moving in.
 
-[b]Base ROM CRC32:[/b] EAC3358D
+[url=https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/v1.3/media/simraiser_v1_3_building_10s.gif]Watch the Standard building demo[/url]
+[url=https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/v1.3/media/simraiser_v1_3_sim_only_building_10s.gif]Watch the Sim Only building demo[/url]
 
-Apply the patch to a clean ROM, not over an older SimRaiser build. No gameplay Lua script is required.
-
-Keep the IPS inside patch_only/ so your emulator doesn't accidentally apply it again to an already patched ROM with the same filename. The download contains README.txt and two separate complete IPS patches. Apply only one to a clean ROM; never stack them.
-
-Existing v1.0/v1.1/v1.2 battery saves are compatible. Back up your save and use the game's Progress Log and Continue when switching versions. If the ROM filename changes, copy or rename the battery save to match, or use your emulator's save-import option. Don't carry emulator save states between ROM versions. Full installation details are included in README.txt.
+[url=https://github.com/RetchERez/SimRaiser-Patch/tree/v1.3/media/screenshots]Browse all nine gameplay screenshots[/url]
+[url=https://github.com/RetchERez/SimRaiser-Patch/tree/v1.3/media/max_population]Browse all six maximum-population towns[/url]
+[url=https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.3/simraiser_v1_3_media.zip]Download the screenshots and both GIFs[/url]
 
 [b]Testing[/b]
 
-Both editions passed miracle, story, population, and save checks. A new Sim Only campaign reached the native credits and Professional unlock using earned progress. Standard cleared both Fillmore acts, tested controls in all twelve action stages, and completed Tanzra and the ending from a separate earned checkpoint.
+v1.4 passed 44 Sim Only progression checks, including Death Heim and the credits. The menu fix was verified by switching options in the Sky Palace.
 
+In v1.3, both editions reached the configured population cap in every town using prepared layouts. Each test recorded walking villagers, the original arrival sound, three more capped hourglasses and a successful save and reload.
 
-v1.3 checks miracle targeting, camera visibility at the map edges, casting/canceling and restoring the free cursor camera, including all six towns. Native quest/item targeting and existing regression suites are checked on the final ROM.
+A fresh Sim Only campaign reached the credits and Professional unlock through its own earned saves. Standard passed entry and control checks for all 12 regional action stages, cleared both Fillmore acts on one route, and reached the ending from a separate earned checkpoint.
 
-Both v1.3 editions reached all six configured caps in Mesen, each with 12 actual family arrivals and 12 native growth sounds. They stayed at their caps through three more hourglasses and retained their population and building layouts after native Save, cold Continue and town reentry.
-
-These tests used prepared late-game layouts, not six fresh campaigns from population two. After setup, villagers and growth ran without ongoing population or resource injections. Placement, counter transitions, bridges, controls, food and progression rules, action-stage entry, saves and timing also received fresh checks. Full coverage and limitations are documented below.
-
-[b]Gameplay and project links[/b]
-
-[url=https://github.com/RetchERez/SimRaiser-Patch/releases/tag/v1.3]Download SimRaiser v1.3 - two edition patches and README[/url]
-
-[url=https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/v1.3/media/simraiser_v1_3_building_10s.gif]Watch the building demonstration - 10 seconds at native 256x224[/url]
-
-[url=https://github.com/RetchERez/SimRaiser-Patch/tree/v1.3/media/screenshots]View all nine native-resolution v1.3 screenshots[/url]
-
-[url=https://github.com/RetchERez/SimRaiser-Patch/tree/v1.3/media/max_population]View all six towns at maximum population[/url]
-
-[url=https://github.com/RetchERez/SimRaiser-Patch/blob/v1.3/TESTING.txt]Mesen testing notes and coverage[/url]
-
-[url=https://github.com/RetchERez/SimRaiser-Patch/blob/v1.3/BUG_REPORT.txt]v1.3 bug report and fixes[/url]
-
-[b]SimRaiser v1.3 - By Retch[/b]
+[url=https://github.com/RetchERez/SimRaiser-Patch/releases/tag/v1.4]Release notes[/url] | [url=https://github.com/RetchERez/SimRaiser-Patch/blob/v1.4/TESTING.txt]Testing details[/url] | [url=https://github.com/RetchERez/SimRaiser-Patch/blob/v1.4/BUG_REPORT.txt]Bug fixes[/url]
 
 Special thanks to kaine23 for being supportive and finding bugs.

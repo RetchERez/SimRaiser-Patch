@@ -1,155 +1,20 @@
-SIMRAISER v1.3 - TESTING
-By Retch - December 4, 2026
+SIMRAISER v1.4 TESTING
 
-ROM CRC32: C45B21EA
-ROM SHA-256:
-4080257da26bb28f74ed0c5203a4fb52ad8ccb1845294c3f870a830b33b2b4fb
-Clean base: ActRaiser (USA), unheadered, CRC32 EAC3358D
+The v1.3 menu reproduced the extra trailing letter when switching from
+To Move to Purify Land. On v1.4, both Purify menu labels cleared the old
+text when selected. The build HUD, previews, controls and placement
+messages passed the planner regressions.
 
-NEW MIRACLE CAMERA REGRESSION
-Actual v1.2 Rain menu/controller reproduction: 220/220 settled samples have an
-offscreen Angel target while the camera reads a stale actor. The corrected ROM
-passes 13 controller scenarios: Lightning, Rain, Sun, Wind and Earthquake;
-Lightning/Rain cancellation; and Rain target movement in each of six towns.
-All 2,420 settled visibility samples across the 11 picker cases are onscreen.
-Native SP is spent on cast and retained on cancel. All return to free SIM and
-restore the planner camera. No CPU, resource, target or camera writes occur in
-these runs. Initial states are existing own prepared starter/late-game states,
-not new campaigns. Wind/earthquake are global operations; their checks establish
-SP spending and return, not their complete animations or effect outcomes.
+Sim Only passed all 44 progression checks, covering regional
+purifications, blocked entries, Death Heim's reveal and the credits.
 
-384 actual installed camera-helper contracts pass. They vary target coordinates,
-picker/free ownership, native decimal flag and DBR, checking boundary clamps,
-modal freeze, planner priority, and preserved registers, flags and scratch.
-These are isolated CPU/WRAM fixtures, separately disclosed from controller tests.
+Mesen produced the Sky Palace theme during a fresh start, in the
+Purify menu and after returning from a town on v1.3 and v1.4.
 
-NATIVE QUEST AND ITEM TARGETING
-Controller-driven Bread/Teddy, Wheat-field use and Rain/Pyramid tests pass
-native menus, targeting, consumption/effects, relevant quest rewards/gates and
-Progress Log. One-time early prerequisites are explicitly seeded in fixture.tsv;
-there is no CPU teleport, dialogue bypass or ongoing resource/target injection.
-Final-ROM optional story checks additionally verify seven milestones per
-edition, including Music, Herb, the plague cure, Wheat and the Ancient Tablet.
-Each passed native Progress Log, cold Continue and town reentry. The linked
-Tablet sequence used its own saves with zero fixture writes. The other cases
-used their documented one-time prerequisites.
+Both shipped IPS files reproduce the verified ROMs from the clean USA
+base. The portable builders also reproduced both ROMs byte for byte.
 
-FINAL-ROM REGRESSIONS
-The final binary reruns the existing planner suite (six groups: compact HUD,
-controls, previews, terrain feedback, ordinary housing and road connections),
-1,929 campaign/native boundary cases, eleven counter-boundary cases, fifteen
-placement/bridge cases, six SELECT-hint/native-menu checks, 145 NMI ownership
-contracts, 574 installed food-policy cases, 1,167 optional-food progression
-contracts, twelve action-entry/controller checks, native save/extension checks,
-1,730 growth-access contracts, 1,152 arrival contracts and six restored maximum
-town counters. Suites overlap; counts must not be added as independent coverage.
-Action checks are stage entries/controls, not twelve new boss clears.
-Fixture and input histories are retained per run. Final release preparation
-requires each report to pass rather than trusting the counts in this text.
-
-Retained harness failures: the first miracle script incorrectly expected
-town-wide Wind/Earthquake to open a picker; short menu pulses also missed busy
-town frames. The accepted final03 suite observes native root-menu entry and
-tests global SP spending/return separately. The first action smoke suite was
-given a free-SIM state instead of its required world Fight-menu state, so no
-stage loaded. The corrected suite uses the same verified Fight-menu seed as
-v1.2. Failed runs remain recorded and are not counted as game successes.
-
-NORTHWALL PROGRESSION
-A campaign run exposed two Northwall lairs with no buildable ground inside
-their native plots. Connected roads along the east edge of the northwest plot
-and the south edge of the eastern plot now let the native events seal them.
-The northwest lair awarded bridge technology on both rebuilt editions. The
-eastern approach completed all four seals and opened Act II in Sim Only.
-The previous ROM failed both approach cases. Both final ROMs passed 128 lair
-routing checks, including disconnected roads, wrong plots and low population.
-
-MAXIMUM POPULATION COVERAGE
-Both final ROMs reached each configured cap in separate prepared late-game
-towns: Fillmore 922, Bloodpool 890, Kasandora 906, Aitos 754, Marahna 538 and
-Northwall 650. Each case recorded twelve actual household arrivals, twelve
-native sound events, and three more hourglasses at the cap. All twelve towns
-retained population, structures and roads through Progress Log, cold Continue
-and Observe. Their gameplay outcomes match the earlier v1.2 tests.
-
-MEDIA AND BUILD
-The portable clean-base rebuild must match the final ROM byte for byte. The IPS
-must reproduce it exactly, and the native checksum must validate. The patch ZIP
-contains README.txt and the two separate complete IPS files under patch_only/. The optional media
-and forum kit carries screenshots, GIF, current BBCode and detailed notes.
-Both ten-second GIFs and the native 256x224 screenshots use the final ROMs.
-The building capture starts at native Observe People, places connected roads
-and an empty home, then records a walking arrival to population six. Its initial
-post-Act-I seed derives from a previously disclosed assisted boss clear. No new
-gameplay data/clock/CPU writes or cheats are used. The GIF has no audio.
-
-SIM ONLY ADDITIONAL COVERAGE
-Sim Only CRC32: 0DCD6C8E
-SHA-256: adab16d7dbbbbcabffa4af54f3e49c78f90115524e52d6dbca9bffba4286df6c
-All ten shared regression suites and 1,929 native/boundary cases pass on this
-binary. Its thirteen native-controller miracle cases also pass, with 2,420
-settled onscreen samples, plus the three native story/item transactions above.
-
-Twelve ordinary regional first/second clears finish their native introductions
-and preserve other regions. Level, missing Act II request, completed-region
-and all six missing-final-region guards pass. Seven additional tests verify
-the native island reveal with each possible last region and preserve an
-already-visible island without repeating its reveal. The preceding private
-draft failed all six emergence cases. Both revisions are retained as evidence.
-
-A controller-driven Sim Only campaign began with absent SRAM and reached the
-native ending on its own earned progress. Houses filled normally, all 24
-lairs sealed and all 12 regional purifications completed. The run used native
-items and story effects, including Rain on the Fillmore fire, Bread for Teddy,
-Skull for the hidden lair, Rain at the Kasandora pyramid and Earthquake in
-Marahna. It earned the Northwall bridge and used a Bomb awarded in Fillmore.
-A separate branch of this same save also earned and collected Aitos's Fleece.
-
-The same campaign migrated through its own Progress Log battery save at Aitos
-for the Northwall fix and just before Northwall's last purification for the
-Death Heim fix. The exact final ROM confirmed the island reveal, played the
-Palace announcement, saved, and restored it on cold Continue. The farewell
-visited Fillmore, Bloodpool, Kasandora, Aitos, Marahna and Northwall in order.
-Credits played, and the game wrote its new ACT completion marker. The final
-leg had zero playable action updates. Forty-seven linked runs were audited
-against their input state and battery records. The live campaign had no
-gameplay-state writes, cheats, supplied progression, or action-score grants.
-
-Thirteen separate final-ROM Progress Log/cold Continue/reentry checks passed
-after all twelve ordinary regional milestones and the first house. Exact final
-Sim Only also passed an independent repeat of new-game boot, name entry and
-the first Fillmore purification with no existing battery save.
-
-STANDARD ACTION COVERAGE
-Exact final Standard passed all twelve action entry and controller cases.
-A fresh Standard route cleared Fillmore Act I, grew the settlement, earned
-the bridge and opened Act II. Its native battery save loaded on the rebuilt
-ROM and the linked Act II run cleared the cave, completed the tower with
-earned retries, collected the normal Apple and defeated Minotaur. The game
-recorded the second clear and consumed the Act II request while retaining
-Fillmore's 238 residents. The winning Minotaur controls also passed an
-independent replay from the earned arena. On reentry, the native fire story
-started. A targeted Rain cast spent 20 SP, cleared the fire hold and preserved
-41 homes and all 238 residents.
-A separate earned late checkpoint on the same final ROM beat Tanzra with
-controller input and reached the native farewell and credits. These action
-checks use saved or earned checkpoints in addition to the fresh opening.
-
-Earlier Save harness attempts captured the first transient free flag before
-the complete native intro. Accepted final03 clear fixtures wait for 180 stable
-free frames with no effects/picker. Native saving then completes in all towns.
-Earlier ending prototypes skipped farewell or retained a gameplay room and
-were rejected. The accepted code requests native Sky progress7 and lets the
-farewell advance to8; raw order and pending cleanup are independently regraded.
-
-PUBLICATION AND ARTIFACTS
-Both v1.3 editions rebuild byte for byte from the portable emitters. Clean-base IPS round trips and SNES checksums are checked.
-The release ZIP has README.txt plus Standard and Sim Only IPS files. The media
-kit includes fresh native 256x224 screenshots, two ten-second GIFs, BBCode,
-analysis and notes. It contains no ROM, save or gameplay Lua.
-
-Finite coverage cannot promise zero bugs, identical action-free balance, or
-perfect Angel defense. Evidence records distinguish earned state from prepared test fixtures.
-Source and evidence stay private.
+v1.3 campaign and population coverage
+https://github.com/RetchERez/SimRaiser-Patch/blob/v1.3/TESTING.txt
 
 Special thanks to kaine23 for being supportive and finding bugs.
