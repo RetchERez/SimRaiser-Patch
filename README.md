@@ -60,7 +60,7 @@ Occupied homes require a short hold to confirm clearing. Miracles keep their nat
 | **Aitos at 754** | **Northwall at 650** |
 | ![Aitos maximum](media/screenshots/06_aitos_town.png) | ![Northwall maximum](media/screenshots/07_northwall_town.png) |
 
-[Download the optional media and forum kit: all screenshots, GIF, BBCode and detailed notes](https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.2/simraiser_v1_2_media.zip).
+[Download all seven screenshots, six maximum-town images and the GIF](https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.2/simraiser_v1_2_media.zip).
 
 ## Install and update
 
