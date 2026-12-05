@@ -1,17 +1,22 @@
 [b]Build the town. Let the Angel defend it.[/b]
 
-SimRaiser turns ActRaiser's simulation into a hands-on town-building game. You decide where roads, homes and other structures go while the Angel patrols and fights monsters on its own. The original action stages are still part of the adventure.
+SimRaiser turns ActRaiser's simulation into a hands-on town-building game. You decide where roads, homes and other structures go while the Angel patrols and fights monsters on its own. Choose Standard to keep the original action stages, or Sim Only for a town-focused adventure without action stages.
 
-[b]What's new in v1.2[/b]
+[b]Choose your edition[/b]
 
-- Fixed completed towns running out of growth after all four monster lairs were sealed. Suitable homes can now keep filling without needing more monster kills.
-- Added [b]BUILDINGS n/128[/b] to Build Mode so you can see how many building slots are used. It updates when buildings are placed or cleared, and adjusts neatly at 10 and 100.
-- Tested all six towns to their configured population caps in Mesen, including walking villagers, the original arrival sound and native Save/Continue.
-- Updated screenshots, building demonstration and documentation.
+- [b]Standard:[/b] Keeps the original action stages.
+- [b]Sim Only:[/b] Use Purify Land instead of Fight. Normal level and town-story requirements still apply. Town introductions, discoveries, offerings and technology unlocks remain. The sixth Act II clear raises Death Heim and plays the Palace announcement. The final purification plays the native farewell tour and ending.
 
-The clearer placement messages from v1.1 are included. Blocked ground, unsuitable crossings, existing bridges and a full building list have separate messages. These are building warnings, not instructions to fight a boss.
+Both editions include the same building tools and miracle-camera fix. Sim Only removes action combat and action-score bonuses; the Angel still earns growth credits, followed by peaceful growth after all four lairs are sealed. It changes difficulty and pacing, without bypassing town problems or food/capacity rules.
 
-Houses, production buildings and bridges share 128 building slots per town. Empty homes use a slot too. Clear an unwanted building to make room. Roads, trees, rocks and the temple don't use these slots.
+[b]What's new in v1.3[/b]
+
+- Fixed miracle and item targeting moving offscreen while the view stayed near the temple.
+- Fixed two Northwall lairs that could block progression. Build a connected road to the northwest lair's east edge and the eastern lair's south edge. Ten residents and the regular bridge unlock still apply.
+- When choosing a miracle location, use the D-pad to move the Angel/target. The camera now follows the target so you can see where you are aiming. Press B to confirm or Y to cancel.
+- Finishing or canceling targeting restores the separate free cursor view. Ordinary town play still has an autonomous Angel and a camera controlled by your cursor.
+
+Includes the v1.2 peaceful-town growth fix, BUILDINGS n/128 counter, clearer placement messages and all existing building tools. Homes, production buildings and bridges share 128 building slots per town. Roads, trees, rocks and the temple don't use these slots.
 
 [b]Plan and build your own town[/b]
 
@@ -55,7 +60,7 @@ A monster lair can be sealed once the town has at least 10 residents and a road 
 
 [b]The ActRaiser adventure continues[/b]
 
-Miracles, discoveries, offerings, dialogue, story events and action stages remain part of the game. Build your settlements, help each region through its problems and continue the original adventure.
+Miracles, discoveries, offerings, dialogue and story events remain. Standard keeps the original action stages; Sim Only replaces their accepted completion with Purify Land. Build your settlements, help each region through its problems and continue the original adventure.
 
 [b]Controls[/b]
 
@@ -70,34 +75,41 @@ A small [b]SELECT = BUILD[/b] hint appears during free town play so you can see 
 
 [b]Installation and saves[/b]
 
-Apply patch_only/simraiser_v1_2.ips to your own clean, unheadered ActRaiser (USA) ROM.
+Apply one of patch_only/simraiser_v1_3_standard.ips or patch_only/simraiser_v1_3_sim_only.ips to your own clean, unheadered ActRaiser (USA) ROM.
 
 [b]Base ROM CRC32:[/b] EAC3358D
 
 Apply the patch to a clean ROM, not over an older SimRaiser build. No gameplay Lua script is required.
 
-Keep the IPS inside patch_only/ so your emulator doesn't accidentally apply it again to an already patched ROM with the same filename. The download contains only the patch and README.txt.
+Keep the IPS inside patch_only/ so your emulator doesn't accidentally apply it again to an already patched ROM with the same filename. The download contains README.txt and two separate complete IPS patches. Apply only one to a clean ROM; never stack them.
 
-Existing v1.0/v1.1 battery saves are compatible. Back up your save and use the game's Progress Log and Continue when switching versions. If the ROM filename changes, copy or rename the battery save to match, or use your emulator's save-import option. Don't carry emulator save states between ROM versions. Full installation details are included in README.txt.
+Existing v1.0/v1.1/v1.2 battery saves are compatible. Back up your save and use the game's Progress Log and Continue when switching versions. If the ROM filename changes, copy or rename the battery save to match, or use your emulator's save-import option. Don't carry emulator save states between ROM versions. Full installation details are included in README.txt.
 
 [b]Testing[/b]
 
-All six towns reached their configured caps in Mesen, each with 12 actual family arrivals and 12 native growth sounds. They stayed at their caps through three more hourglasses and retained their population and building layouts after native Save, cold Continue and town reentry.
+Both editions passed miracle, story, population, and save checks. A new Sim Only campaign reached the native credits and Professional unlock using earned progress. Standard cleared both Fillmore acts, tested controls in all twelve action stages, and completed Tanzra and the ending from a separate earned checkpoint.
+
+
+v1.3 checks miracle targeting, camera visibility at the map edges, casting/canceling and restoring the free cursor camera, including all six towns. Native quest/item targeting and existing regression suites are checked on the final ROM.
+
+Both v1.3 editions reached all six configured caps in Mesen, each with 12 actual family arrivals and 12 native growth sounds. They stayed at their caps through three more hourglasses and retained their population and building layouts after native Save, cold Continue and town reentry.
 
 These tests used prepared late-game layouts, not six fresh campaigns from population two. After setup, villagers and growth ran without ongoing population or resource injections. Placement, counter transitions, bridges, controls, food and progression rules, action-stage entry, saves and timing also received fresh checks. Full coverage and limitations are documented below.
 
 [b]Gameplay and project links[/b]
 
-[url=https://github.com/RetchERez/SimRaiser-Patch/releases/tag/v1.2]Download SimRaiser v1.2 - IPS and README[/url]
+[url=https://github.com/RetchERez/SimRaiser-Patch/releases/tag/v1.3]Download SimRaiser v1.3 - two edition patches and README[/url]
 
-[url=https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.2/simraiser_v1_2_building_10s.gif]Watch the building demonstration - 10 seconds at native 256x224[/url]
+[url=https://raw.githubusercontent.com/RetchERez/SimRaiser-Patch/v1.3/media/simraiser_v1_3_building_10s.gif]Watch the building demonstration - 10 seconds at native 256x224[/url]
 
-[url=https://github.com/RetchERez/SimRaiser-Patch/tree/v1.2/media/screenshots]View all seven native-resolution v1.2 screenshots[/url]
+[url=https://github.com/RetchERez/SimRaiser-Patch/tree/v1.3/media/screenshots]View all nine native-resolution v1.3 screenshots[/url]
 
-[url=https://github.com/RetchERez/SimRaiser-Patch/tree/v1.2/media/max_population]View all six towns at maximum population[/url]
+[url=https://github.com/RetchERez/SimRaiser-Patch/tree/v1.3/media/max_population]View all six towns at maximum population[/url]
 
-[url=https://github.com/RetchERez/SimRaiser-Patch/blob/v1.2/TESTING.txt]Mesen testing notes and coverage[/url]
+[url=https://github.com/RetchERez/SimRaiser-Patch/blob/v1.3/TESTING.txt]Mesen testing notes and coverage[/url]
 
-[url=https://github.com/RetchERez/SimRaiser-Patch/blob/v1.2/BUG_REPORT.txt]v1.2 bug report and fixes[/url]
+[url=https://github.com/RetchERez/SimRaiser-Patch/blob/v1.3/BUG_REPORT.txt]v1.3 bug report and fixes[/url]
 
-[b]SimRaiser v1.2 - By Retch[/b]
+[b]SimRaiser v1.3 - By Retch[/b]
+
+Special thanks to kaine23 for being supportive and finding bugs.

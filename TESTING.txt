@@ -1,128 +1,155 @@
-SIMRAISER v1.2 - TESTING
+SIMRAISER v1.3 - TESTING
 By Retch - December 4, 2026
 
-ROM CRC32: 63EF45A9
+ROM CRC32: C45B21EA
 ROM SHA-256:
-d48e734b1d5ad8b54dff7bed7ec08859a358d384a4e04fb0c42b79d194ee337b
+4080257da26bb28f74ed0c5203a4fb52ad8ccb1845294c3f870a830b33b2b4fb
 Clean base: ActRaiser (USA), unheadered, CRC32 EAC3358D
-Base SHA-1: E8365852CC20178D42C93CD188A7AE9AF45369D7
 
-SIX ACTUAL MAXIMUM-POPULATION RUNS IN MESEN 2.1.1
-Town        Initial -> Final  Families  Houses  Production  Bridges  Records
-Fillmore       826 -> 922         12      116        4          3       123
-Bloodpool      794 -> 890         12      112        5          8       125
-Kasandora      810 -> 906         12      114        5          0       119
-Aitos          658 -> 754         12       95        3          0        98
-Marahna        442 -> 538         12       68        3          1        72
-Northwall      554 -> 650         12       82        3          5        90
+NEW MIRACLE CAMERA REGRESSION
+Actual v1.2 Rain menu/controller reproduction: 220/220 settled samples have an
+offscreen Angel target while the camera reads a stale actor. The corrected ROM
+passes 13 controller scenarios: Lightning, Rain, Sun, Wind and Earthquake;
+Lightning/Rain cancellation; and Rain target movement in each of six towns.
+All 2,420 settled visibility samples across the 11 picker cases are onscreen.
+Native SP is spent on cast and retained on cancel. All return to free SIM and
+restore the planner camera. No CPU, resource, target or camera writes occur in
+these runs. Initial states are existing own prepared starter/late-game states,
+not new campaigns. Wind/earthquake are global operations; their checks establish
+SP spending and return, not their complete animations or effect outcomes.
 
-Each layout includes one additional vacant house as a cap guard. Every town
-admits twelve eight-person families through actual native walking, arrival
-commits and census. Each plays twelve native growth cues, with twelve APU
-forwards. The extra house remains empty through three further natural
-hourglasses. No town exceeds its cap. Independent raw-sample/record/audio
-checks confirm the initial census, every +8 step, exact final population,
-occupied-house totals and zero growth-credit injections.
+384 actual installed camera-helper contracts pass. They vary target coordinates,
+picker/free ownership, native decimal flag and DBR, checking boundary clamps,
+modal freeze, planner priority, and preserved registers, flags and scratch.
+These are isolated CPU/WRAM fixtures, separately disclosed from controller tests.
 
-All six then use the actual Progress Log, cold Continue and native Observe
-People reentry. Population remains at the cap; native building records,
-vacancy and exact road edits survive. Controller SELECT opens Build after
-reentry, and all six BUILDINGS counters match the restored record tables.
+NATIVE QUEST AND ITEM TARGETING
+Controller-driven Bread/Teddy, Wheat-field use and Rain/Pyramid tests pass
+native menus, targeting, consumption/effects, relevant quest rewards/gates and
+Progress Log. One-time early prerequisites are explicitly seeded in fixture.tsv;
+there is no CPU teleport, dialogue bypass or ongoing resource/target injection.
+Final-ROM optional story checks additionally verify seven milestones per
+edition, including Music, Herb, the plague cure, Wheat and the Ancient Tablet.
+Each passed native Progress Log, cold Continue and town reentry. The linked
+Tablet sequence used its own saves with zero fixture writes. The other cases
+used their documented one-time prerequisites.
 
-IMPORTANT SCOPE OF THESE RUNS
-These are prepared late-game town diagnostics, not six new campaigns grown
-from population two. Original completed-game battery SRAM supplied native
-terrain, story state, bridges and unlocks. Its author history is unknown.
-The test first enters each town through real menus and acknowledges pending
-native offerings. Initial setup replaces existing house/production footprints
-on that real map, prepares level-3 homes and productive native buildings,
-and connects roads over grass. Rivers, bridges, temple, mountains and other
-natural terrain are retained. Initial census is computed by native code;
-population is not directly assigned. Most houses begin occupied; thirteen
-begin vacant, of which twelve fill and one must remain empty.
+FINAL-ROM REGRESSIONS
+The final binary reruns the existing planner suite (six groups: compact HUD,
+controls, previews, terrain feedback, ordinary housing and road connections),
+1,929 campaign/native boundary cases, eleven counter-boundary cases, fifteen
+placement/bridge cases, six SELECT-hint/native-menu checks, 145 NMI ownership
+contracts, 574 installed food-policy cases, 1,167 optional-food progression
+contracts, twelve action-entry/controller checks, native save/extension checks,
+1,730 growth-access contracts, 1,152 arrival contracts and six restored maximum
+town counters. Suites overlap; counts must not be added as independent coverage.
+Action checks are stage entries/controls, not twelve new boss clears.
+Fixture and input histories are retained per run. Final release preparation
+requires each report to pass rather than trusting the counts in this text.
 
-Initial CPU calls initialize the native renderer/census for that disclosed
-layout. After setup there are no terrain, population, vacancy, growth-credit,
-clock, actor, CPU, HP or food injections and no cheats. Normal native modal
-messages are acknowledged with controller B; native clocks and walkers run
-normally. Each town starts with zero growth credits. Layout, script, source
-save and ROM identities are retained in local manifests. The original save
-and emulator states are not published.
+Retained harness failures: the first miracle script incorrectly expected
+town-wide Wind/Earthquake to open a picker; short menu pulses also missed busy
+town frames. The accepted final03 suite observes native root-menu entry and
+tests global SP spending/return separately. The first action smoke suite was
+given a free-SIM state instead of its required world Fight-menu state, so no
+stage loaded. The corrected suite uses the same verified Fight-menu seed as
+v1.2. Failed runs remain recorded and are not counted as game successes.
 
-REPRODUCED GAME DEFECT AND FIX
-In v1.1, a connected vacant level-3 home in completed Aitos, with no story
-hold and food support 280, stays empty through five hourglasses if credits
-are exhausted. Supplying eight credits initially allows one normal arrival,
-264->272. v1.2 fixes the dead end: once all four lairs are sealed, peaceful
-growth can continue without leftover monster credits. Before that, the
-normal credit requirement remains. Capacity, productive food, native holds,
-free-SIM ownership, house vacancy and road/walker validation still apply.
-Arrival credit deductions saturate at zero and cannot underflow.
+NORTHWALL PROGRESSION
+A campaign run exposed two Northwall lairs with no buildable ground inside
+their native plots. Connected roads along the east edge of the northwest plot
+and the south edge of the eastern plot now let the native events seal them.
+The northwest lair awarded bridge technology on both rebuilt editions. The
+eastern approach completed all four seals and opened Act II in Sim Only.
+The previous ROM failed both approach cases. Both final ROMs passed 128 lair
+routing checks, including disconnected roads, wrong plots and low population.
 
-COUNTER AND UI CHECKS
-BUILDINGS n/128 counts active native structure records, including empty
-homes, production buildings and bridges. Roads/trees/rocks use other layers.
-The /128 suffix stays at the same right edge. The whole label shifts left
-when n changes from 9 to 10 or 99 to 100, and shifts back when clearing.
-Eleven controller cases cover 0/1/9/10/99/100/127/128, actual placement,
-full-table refusal and removal across digit boundaries, with no stale glyphs.
-Six additional controller checks verify the restored counter in all towns.
-Only two planner rows remain: selected tool with L/R, then short A/B help
-and the counter. Persistent contextual feedback retains its bottom row.
+MAXIMUM POPULATION COVERAGE
+Both final ROMs reached each configured cap in separate prepared late-game
+towns: Fillmore 922, Bloodpool 890, Kasandora 906, Aitos 754, Marahna 538 and
+Northwall 650. Each case recorded twelve actual household arrivals, twelve
+native sound events, and three more hourglasses at the cap. All twelve towns
+retained population, structures and roads through Progress Log, cold Continue
+and Observe. Their gameplay outcomes match the earlier v1.2 tests.
 
-OTHER FRESH CHECKS ON THIS EXACT ROM
-- 1,730 installed growth-gate contracts: all six towns, all sixteen sealed-
-  lair combinations, credit/family boundaries, invalid towns and register,
-  flags, decimal-mode, direct-page and no-resource-write preservation.
-- 1,152 installed arrival transactions covering sealed/unsealed towns,
-  zero/partial/sufficient credits, holds, food, vacancy, free input and modal
-  UI. Rejected transactions preserve population, credits and occupancy.
-- Six planner groups: quiet/contextual HUD, controls, previews/footprints,
-  terrain reasons, road artwork and ordinary unsealed-town house admission.
-- Fifteen building-limit/bridge/road/decoration placement cases.
-- Six SELECT = BUILD/native-menu ownership cases.
-- 574 integrated food-capacity/eligibility/ABI cases.
-- 1,159 native story, offering, Act II and road/lair progression contracts.
-- 1,921 current boundary/focused cases, including 120 six-town bridge cases,
-  768 road metadata and 56 Angel/preview contracts. Counts overlap dedicated
-  suites and must not be added as independent coverage.
-- 145 NMI stack, preview and input ownership contracts; 72 demolition cases.
-- Twelve native Act I/II entry/controller checks, not twelve new stage clears.
-- Twenty Save/Continue/extension/legacy/corruption checks across 34 runs, plus
-  seven independent payload checks, separate from the six maximum-town saves.
-- Read-only preview/DMA timing sampling with zero nonblank VBlank violations.
-- Byte-identical independent portable rebuild, clean-base IPS roundtrip,
-  SNES checksum, exact patch-and-README ZIP inventory and downloaded assets.
+MEDIA AND BUILD
+The portable clean-base rebuild must match the final ROM byte for byte. The IPS
+must reproduce it exactly, and the native checksum must validate. The patch ZIP
+contains README.txt and the two separate complete IPS files under patch_only/. The optional media
+and forum kit carries screenshots, GIF, current BBCode and detailed notes.
+Both ten-second GIFs and the native 256x224 screenshots use the final ROMs.
+The building capture starts at native Observe People, places connected roads
+and an empty home, then records a walking arrival to population six. Its initial
+post-Act-I seed derives from a previously disclosed assisted boss clear. No new
+gameplay data/clock/CPU writes or cheats are used. The GIF has no audio.
 
-HARNESS CORRECTIONS RETAINED IN THE EVIDENCE
-Initial native-save entry scripts did not acknowledge the imported save's
-pending offerings in Fillmore/Northwall. Controller-only acknowledgment fixed
-the starting state. An initial cap run stalled taking a final savestate in
-endFrame; the snapshot now uses a CPU callback. Those interrupted runs are
-not counted as passes. Arrival-contract fixtures initially omitted native
-Act I eligibility for five towns; setting that prerequisite fixed twenty
-incorrect census expectations without changing game code. The independent
-max-population oracle rejects unexpected population changes or a mismatched
-initial census, closing a review finding. Media capture waits for a suitable
-natural hourglass phase; it never writes the clock.
+SIM ONLY ADDITIONAL COVERAGE
+Sim Only CRC32: 0DCD6C8E
+SHA-256: adab16d7dbbbbcabffa4af54f3e49c78f90115524e52d6dbca9bffba4286df6c
+All ten shared regression suites and 1,929 native/boundary cases pass on this
+binary. Its thirteen native-controller miracle cases also pass, with 2,420
+settled onscreen samples, plus the three native story/item transactions above.
 
-MEDIA AND LIMITS
-All images and the ten-second native 256x224 GIF are captured from v1.2.
-The building capture uses only controller input after a disclosed assisted
-post-Act-I seed. It shows connected road placement, an empty house and a
-walking arrival without food. Maximum-town images additionally document the
-prepared cap tests. The GIF has no audio; separate emulator instrumentation
-confirms native arrival requests and actual APU forwards.
+Twelve ordinary regional first/second clears finish their native introductions
+and preserve other regions. Level, missing Act II request, completed-region
+and all six missing-final-region guards pass. Seven additional tests verify
+the native island reveal with each possible last region and preserve an
+already-visible island without repeating its reveal. The preceding private
+draft failed all six emergence cases. Both revisions are retained as evidence.
 
-This is substantial bounded emulator coverage, not an uninterrupted human
-six-town campaign, universal balance, perfect Angel defense, a real-hardware
-timing proof, or a zero-bug promise. Native action stages, stories, disasters
-and ordinary combat remain. Historical v1.0/v1.1 evidence retains its own
-hashes and is not relabelled as fresh campaign completion on v1.2.
+A controller-driven Sim Only campaign began with absent SRAM and reached the
+native ending on its own earned progress. Houses filled normally, all 24
+lairs sealed and all 12 regional purifications completed. The run used native
+items and story effects, including Rain on the Fillmore fire, Bread for Teddy,
+Skull for the hidden lair, Rain at the Kasandora pyramid and Earthquake in
+Marahna. It earned the Northwall bridge and used a Bomb awarded in Fillmore.
+A separate branch of this same save also earned and collected Aitos's Fleece.
 
-Public downloads contain only the IPS, TXT documentation and native media.
-Source remains private. No commercial ROM, save, state, emulator or gameplay
-Lua script is distributed.
+The same campaign migrated through its own Progress Log battery save at Aitos
+for the Northwall fix and just before Northwall's last purification for the
+Death Heim fix. The exact final ROM confirmed the island reveal, played the
+Palace announcement, saved, and restored it on cold Continue. The farewell
+visited Fillmore, Bloodpool, Kasandora, Aitos, Marahna and Northwall in order.
+Credits played, and the game wrote its new ACT completion marker. The final
+leg had zero playable action updates. Forty-seven linked runs were audited
+against their input state and battery records. The live campaign had no
+gameplay-state writes, cheats, supplied progression, or action-score grants.
 
-Original completed-game save source:
-https://www.darrenstruthers.net/SNES_ROMS/
+Thirteen separate final-ROM Progress Log/cold Continue/reentry checks passed
+after all twelve ordinary regional milestones and the first house. Exact final
+Sim Only also passed an independent repeat of new-game boot, name entry and
+the first Fillmore purification with no existing battery save.
+
+STANDARD ACTION COVERAGE
+Exact final Standard passed all twelve action entry and controller cases.
+A fresh Standard route cleared Fillmore Act I, grew the settlement, earned
+the bridge and opened Act II. Its native battery save loaded on the rebuilt
+ROM and the linked Act II run cleared the cave, completed the tower with
+earned retries, collected the normal Apple and defeated Minotaur. The game
+recorded the second clear and consumed the Act II request while retaining
+Fillmore's 238 residents. The winning Minotaur controls also passed an
+independent replay from the earned arena. On reentry, the native fire story
+started. A targeted Rain cast spent 20 SP, cleared the fire hold and preserved
+41 homes and all 238 residents.
+A separate earned late checkpoint on the same final ROM beat Tanzra with
+controller input and reached the native farewell and credits. These action
+checks use saved or earned checkpoints in addition to the fresh opening.
+
+Earlier Save harness attempts captured the first transient free flag before
+the complete native intro. Accepted final03 clear fixtures wait for 180 stable
+free frames with no effects/picker. Native saving then completes in all towns.
+Earlier ending prototypes skipped farewell or retained a gameplay room and
+were rejected. The accepted code requests native Sky progress7 and lets the
+farewell advance to8; raw order and pending cleanup are independently regraded.
+
+PUBLICATION AND ARTIFACTS
+Both v1.3 editions rebuild byte for byte from the portable emitters. Clean-base IPS round trips and SNES checksums are checked.
+The release ZIP has README.txt plus Standard and Sim Only IPS files. The media
+kit includes fresh native 256x224 screenshots, two ten-second GIFs, BBCode,
+analysis and notes. It contains no ROM, save or gameplay Lua.
+
+Finite coverage cannot promise zero bugs, identical action-free balance, or
+perfect Angel defense. Evidence records distinguish earned state from prepared test fixtures.
+Source and evidence stay private.
+
+Special thanks to kaine23 for being supportive and finding bugs.

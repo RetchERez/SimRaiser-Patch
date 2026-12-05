@@ -1,35 +1,81 @@
-SIMRAISER v1.2 - BUG REPORT
+SIMRAISER v1.3 - BUG REPORT
 By Retch
 
-CONFIRMED: COMPLETED TOWNS COULD RUN OUT OF GROWTH
-The planner's queue, feedback and arrival paths all required monster-earned
-growth credits. After all four lairs were sealed and remaining credits ran
-out, an otherwise valid home could stay empty indefinitely.
+FIXED: MIRACLE AND ITEM TARGETS COULD MOVE OFFSCREEN
+The v1.2 camera followed coordinates at $7E0DE6/$7E0DE8 during native picker
+ownership. These belonged to another actor and could stay at the temple.
+Native targeting actually moves the Angel at $7E0AEE/$7E0AF0. D-pad movement
+therefore worked, but the player could no longer see the target.
 
-Reproduction on v1.1: actual native completed Aitos, food support 280, no
-story hold, one newly placed connected vacant level-3 home. At zero credits,
-five natural hourglasses produce no arrival. The same test with eight initial
-credits produces one native family, population 264->272.
+Actual v1.2 Rain menus and D-pad input reproduced 220 offscreen failures in
+220 settled visibility samples, without game-memory writes or cheats.
 
-Fix: a shared read-only gate allows the existing credit rule or a town with
-all four lairs sealed. Queue, status and arrival use the same gate. Arrival
-deducts available credits without underflow. Normal story holds, food/capacity,
-vacancy, road/walker identity and modal input ownership remain required.
+The fix changes only the two camera coordinate operands. While the native
+picker owns input, the camera follows the player-controlled Angel/target.
+Normal free SIM still follows the independent planner cursor; menus freeze.
+The AI and planner already yield input during native targeting.
 
-Verified outcome: all six prepared late-game layouts reach their configured
-caps via twelve actual families each, with native sound, no ongoing resource
-or population writes, and no overflow during three further hourglasses.
-All six retain the result after native Save/cold Continue/town reentry.
-See TESTING.txt for exact initial populations, setup and limitations.
+Choose a miracle in the native menu. During targeting, use the D-pad to move,
+B to confirm, or Y to cancel. Casting/canceling restores the free cursor view.
+Wind and earthquake remain native town-wide operations without a target picker.
+The game does not automatically teleport the Angel to a story destination.
 
-REQUESTED UI IMPROVEMENT: BUILDING COUNT
-Added BUILDINGS n/128 to the existing two-row Build HUD. The suffix stays
-right-aligned while the whole label moves left at ten and one hundred.
-Placement and clearing across both digit boundaries update correctly;
-full-row redraw removes old characters. Empty houses, production and bridges
-count; roads, trees, rocks and the temple do not use these structure slots.
-The counter restores correctly for every town after native Continue.
+VERIFICATION
+13 controller cases pass on each final edition: Lightning, Rain, Sun, Wind,
+Earthquake, Lightning/Rain cancellation and Rain targeting in all six towns.
+2,420 settled target-visibility samples across 11 picker cases are onscreen.
+384 installed camera contracts cover clamping, modal freeze, picker priority,
+free cursor ownership and preserved registers/flags/scratch memory.
+Native Bread/Teddy, Wheat-field use and Rain/Pyramid story transactions also
+pass through real menus, targeting and effects with declared initial fixtures.
+Wind/earthquake checks establish native SP spending and return, not a complete
+animation/effect audit. Full regression scope is in TESTING.txt.
 
-No additional game defect was found by the completed regression suite.
-Diagnostic setup/snapshot issues were fixed separately and are disclosed in
-TESTING.txt. Finite coverage is not a guarantee of zero bugs.
+FIXED: TWO NORTHWALL LAIRS REQUIRED ROADS ON UNBUILDABLE TERRAIN
+
+A full campaign test caught two Northwall lairs whose exact 4x4 footprints
+contain protected terrain. SimRaiser's road-only sealing check looked for
+a temple-connected tile inside each footprint. The original directed command
+can seal the lair from the neighboring plot before building on its footprint.
+
+On the earlier private build, a naturally placed connected road reached
+the northwest lair at (8,11), population reached 14, and the game evaluated the
+seal without accepting it. Bridge technology stayed locked. Valid Sun and
+Lightning casts did not turn the lair footprint into buildable land. The
+eastern lair has the same issue after crossing the river.
+
+The revised build accepts a temple-connected path touching the northwest
+lair's east border or the eastern lair's south border. The native seal still
+uses the original lair position and population threshold. Bridge unlock and
+water protection are preserved.
+
+The same saved state, on both revised editions, sealed the northwest lair
+and earned Bridge. The old build and a revised disconnected-road check
+retained the block. The controlled Sim Only continuation crossed a native
+bridge, used Sun on snow, sealed all four lairs and earned and completed
+Northwall Act II. Its earlier test setup provided one Bomb, and the actual
+road, miracle, seal and bridge checks used controller input. All 128
+controlled graph cases passed, including the two newly confirmed approaches.
+
+The revision changes the shared road routine and the SNES checksum. The
+Standard miracle-camera correction and Sim Only native progression handoffs
+continue to be tested separately. See TESTING.txt for evidence and scope.
+
+FIXED: SIM ONLY COULD CLEAR ALL SIX REGIONS WITHOUT RAISING DEATH HEIM
+
+The skip previously completed Act II and loaded the current town directly.
+That missed the US game's final action-departure event, which raises the
+island and opens the Palace announcement after the sixth clear. A fresh
+controller-driven campaign reproduced the invisible island after a valid
+Progress Log and cold Continue. Prepared ending saves already had the island
+flag and did not expose the problem.
+
+The revised Sim Only patch checks all six completion counters after a
+regional purification. The sixth Act II clear stages the native island
+reveal. The Palace delivers its original announcement and an existing reveal
+does not replay. Test fixtures verified all six choices for the final region.
+The fresh campaign replayed Northwall's last purification using its own
+native save from before that clear. Draft saves already stranded after all
+six clears require a battery save from before the last purification.
+
+Special thanks to kaine23 for being supportive and finding bugs.
