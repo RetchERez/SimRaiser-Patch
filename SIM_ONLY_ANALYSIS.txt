@@ -1,0 +1,84 @@
+SIMRAISER v1.3 SIM ONLY - ANALYSIS AND VERIFIED BEHAVIOR
+By Retch.
+
+DESIGN
+Two complete IPS files, each against the clean USA ROM. Sim Only includes the
+Standard camera/planner changes. Apply one edition, never stack the patches.
+Its Purify Land command replaces Fight only after native eligibility and
+confirmation. It does not auto-complete the whole map, skip town dialogue,
+grant bridge technology or bypass the normal level and Act II story requests.
+
+NATIVE COMPLETION AND ORDER
+ROM $00:A715-$00:A738 updates the selected clear counter and pending request.
+The skip handoff is $01:874B, after native Fight checks and confirmation.
+Act I changes only the selected regional counter 0->1 and uses its normal town
+loader/intro. Act II changes 1->2 and clears that region's pending request.
+Twelve controller-driven cases verified all six first/second clears, unchanged
+other regions, native initial town state, and completed intros. Six level,
+six missing-Act-II-request, six already-completed and six final missing-region
+cases retain their blocks (the original final-block case overlaps one of six).
+
+The US action departure normally reveals Death Heim after the last second
+clear. The skip now stages that same world transition when all six counts
+reach two and the island is still hidden. The world scene raises the island
+and the Palace delivers its original announcement. The island stays visible
+on native reload. Each region can be the last one cleared.
+
+The final region requires all six regional counters at 2. Its counter becomes
+3, then Sky Palace progress 7 starts the original six-town farewell. The native
+story itself advances to progress 8 and dispatches credits. Directly assigning
+8 skips farewell; requesting map 7/1 leaves a playable room. Those prototypes
+were rejected. Accepted final-ROM tests traverse towns 1,2,3,4,5,6, credits and
+the terminal ending with zero playable action updates. There is no credits-
+only shortcut. A valid downloaded completed save, with only its pre-existing
+ACT marker removed from a copy, earned ACT through this native ending. Native
+save-checksum rules at $02:A88D are retained. An unsaved diagnostic seed does
+not earn ACT, matching that native condition.
+
+REWARDS AND BALANCE
+Native $03:D095 separately converts action score into growth credits. Sim Only
+earns no action score, so it awards no fabricated stage score/credit bonus.
+The native selected-Act clear makes its normal subsequent town story available.
+Angel kills continue to earn credits while lairs remain. The shared peaceful-
+growth rule removes that dependency after all four lairs are sealed. Capacity,
+food, roads and story holds still apply. All six configured caps are unchanged.
+
+One controller-driven campaign reached the native ending starting with no
+battery file. Actual housing growth, all 24 lairs, all 12 regional
+purifications, native story events and the original six-town farewell
+carried through. The run resumed its own native battery saves at Aitos and
+before Northwall's last purification to take the two fixes found along the way.
+The final native save retained the new island, and credits earned Professional.
+A checkpoint branch collected Aitos's Fleece after Rain and its mountain road.
+
+Northwall's Earthquake story can destroy early houses before bridge access.
+The run used a Fillmore-earned Bomb to clear live monsters for recovery,
+rebuilt homes, and followed connected roads to the two protected lair plots.
+This kept the normal bridge unlock. The player still sets the pace of road
+placement, housing and recovery. Removing combat removes its score bonus, so
+ordinary Sim Only growth relies on the Angel and later peaceful arrivals.
+
+STORY, SAVES AND SHARED FEATURES
+Native Bread/Teddy, Wheat-field use and Rain/Pyramid transactions passed real
+menus, targets, effects/rewards and Progress Log on both editions. Their early
+prerequisites were declared fixtures, not newly earned full campaigns. The
+shared native gate suite and bridge unlock checks passed. The skip hook does
+not write inventory, offering queues, food unlocks or quest flags.
+
+All twelve ordinary skipped milestones and the actual first-home save passed native
+Progress Log, valid battery checksum, cold Continue and town reentry, retaining
+completion/population/buildings/roads. These are thirteen distinct cases.
+Both editions passed thirteen miracle/cancel/town tests; each has 2,420 settled
+visibility samples without an offscreen target. Sim Only also passed all ten
+shared regression suites and 1,929 native campaign/boundary checks.
+
+SCOPE AND RELEASE
+Mesen automation and retained raw traces provide bounded coverage. Prepared
+milestones, isolated ABI fixtures and downloaded saved progress are disclosed.
+The testing notes identify the campaign checkpoints and prepared scenarios.
+
+Technical tooling reference: https://www.mesen.ca/docs/apireference.html
+The game behavior above is derived from ROM inspection and retained runtime
+traces, not from the emulator documentation.
+
+Special thanks to kaine23 for being supportive and finding bugs.
