@@ -1,64 +1,77 @@
-# SimRaiser v1.1
+# SimRaiser v1.2
 By Retch
 
-Build your own ActRaiser towns while an autonomous Angel patrols and fights.
-A native SNES ROM hack for **ActRaiser (USA)**. No gameplay Lua is required.
+Build your own ActRaiser towns while the Angel patrols and fights.
+A native SNES hack for **ActRaiser (USA)**. No gameplay Lua is required.
 
-[**Download v1.1 - IPS + README**](https://github.com/RetchERez/SimRaiser-Patch/releases/tag/v1.1) | [Installation and full controls](README.txt) | [Testing scope](TESTING.txt) | [Bug report](BUG_REPORT.txt)
+[**Download v1.2 - IPS and README**](https://github.com/RetchERez/SimRaiser-Patch/releases/tag/v1.2) | [Installation and controls](README.txt) | [Testing](TESTING.txt) | [Bug report](BUG_REPORT.txt)
 
-![Connected roads, green house preview, placement and a villager moving in](media/simraiser_v1_1_building_10s.gif)
+![Actual road placement, empty house and walking arrival](media/simraiser_v1_2_building_10s.gif)
 
-*10 seconds, native 256x224, 10 fps. Actual v1.1 gameplay: build a connected road, place an empty house, then watch a villager arrive.*
+*Ten seconds, native 256x224, 10 fps. Place a connected road and empty home, then watch a villager move in.*
 
-- Free placement of roads, empty homes, native production buildings, unlocked bridges, trees and rocks.
-- Independent cell cursor and camera; green/red placement previews.
-- Natural road junctions and the original temple road loop.
-- Villagers walk into connected vacant homes at the hourglass, with the native arrival sound.
-- Food supports larger populations; ordinary progression does not require food placement.
-- Native miracles, offerings, story events and action stages remain in the game.
+## New in v1.2
 
-A small **SELECT = BUILD** hint at the bottom right shows how to start. It hides during Build Mode, menus and dialogue.
+- **Completed towns keep growing.** Once all four lairs are sealed, homes can keep filling even when leftover growth credits run out. Connected roads, empty homes, food capacity and native story conditions still matter.
+- **BUILDINGS n/128** shows used building slots in the existing two-row Build HUD. The label shifts at 10 and 100 while `/128` stays at the same right edge.
+- **All six population caps verified in Mesen**, including native walking villagers, arrival sound, three further hourglasses without overflow, native Save/cold Continue/reentry and restored building counts.
 
-## New in v1.1
+| Town | Verified population | Buildings used |
+|---|---:|---:|
+| Fillmore | 922 | 123/128 |
+| Bloodpool | 890 | 125/128 |
+| Kasandora | 906 | 119/128 |
+| Aitos | 754 | 98/128 |
+| Marahna | 538 | 72/128 |
+| Northwall | 650 | 90/128 |
 
-Full towns now report **TOWN BUILDING LIMIT REACHED**, instead of incorrectly requesting clear ground or a river crossing. Houses, production buildings and bridges share the native limit of 128 structures per town. Clear an unwanted structure to free a slot; roads, trees and rocks use separate layers.
+Each prepared late-game layout admitted twelve real families and kept an additional home empty at the cap. The initial conditions are disclosed in [TESTING.txt](TESTING.txt); these are not six new campaigns grown from population two. [See all six native maximum-town screenshots](media/max_population).
 
-Bridge feedback distinguishes unsuitable crossing positions and existing bridges. Move along the river until the preview turns green. These placement messages do not instruct you to fight a boss; native action stages remain part of the adventure.
+## Build your town
+
+- Place free roads, empty homes, native production buildings, unlocked bridges, trees and rocks.
+- Move a separate cell cursor and camera, with green/red placement previews.
+- Build natural road corners and junctions. The original temple road loop is present.
+- Watch villagers walk into connected empty homes at the hourglass, with the native arrival sound.
+- Add food to support larger populations. Ordinary progression does not require food placement.
+- Rebuild ruins directly. Native miracles, offerings, story events and action stages remain.
+
+Houses, production buildings and bridges share the native 128-building limit. Roads, trees, rocks and the temple do not use those slots. Clear an unwanted building to make room. Water and the temple remain protected. Bridges need their normal unlock and suitable crossing positions.
+
+A small **SELECT = BUILD** hint appears during free town play.
 
 | Build controls | Action |
 |---|---|
-| Select / native Build menu | Enter or leave Build Mode |
-| D-pad | Move cursor |
+| SELECT / native Build menu | Enter or leave Build Mode |
+| D-pad | Move cursor and camera |
 | L / R | Choose an unlocked tool |
 | A | Place; hold to paint roads |
 | B | Leave Build Mode |
 
-Occupied-home demolition requires a short hold. Construction has no SP cost; miracles keep their native SP rules.
+Occupied homes require a short hold to confirm clearing. Miracles keep their native SP costs. Existing homes retain their tier until rebuilt.
 
-## Screenshots
+## Fresh native screenshots
 
-| Connected roads | Valid house preview |
+| Connected road | Green house preview |
 |---|---|
-| ![Connected road](media/screenshots/02_connected_road.png?v=1.1) | ![Green house preview](media/screenshots/03_green_house_preview.png?v=1.1) |
-| **New empty home** | **Settled home** |
-| ![Empty house](media/screenshots/04_new_empty_home.png?v=1.1) | ![Occupied house](media/screenshots/05_settled_home.png?v=1.1) |
-| **Aitos** | **Northwall** |
-| ![Aitos town](media/screenshots/06_aitos_town.png?v=1.1) | ![Northwall town under attack](media/screenshots/07_northwall_town.png?v=1.1) |
+| ![Connected road](media/screenshots/02_connected_road.png) | ![Valid house preview](media/screenshots/03_green_house_preview.png) |
+| **Empty home** | **Resident moved in** |
+| ![New empty home](media/screenshots/04_new_empty_home.png) | ![Occupied home](media/screenshots/05_settled_home.png) |
+| **Aitos at 754** | **Northwall at 650** |
+| ![Aitos maximum](media/screenshots/06_aitos_town.png) | ![Northwall maximum](media/screenshots/07_northwall_town.png) |
 
-[All seven fresh native-size screenshots and GIF](https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.1/simraiser_v1_1_media.zip)
+[Download all seven screenshots, six maximum-town images and the GIF](https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.2/simraiser_v1_2_media.zip).
 
-## Installation
+## Install and update
 
-Apply `patch_only/simraiser_v1_1.ips` to your own clean, unheadered ActRaiser (USA): **CRC32 EAC3358D**. Apply it to a clean ROM, not over v1.0. Keep the IPS in `patch_only/` so an emulator does not automatically apply it to an already patched ROM. Existing v1.0 battery saves are compatible through native Progress Log/Continue; back up your save. Do not carry emulator states between ROM versions.
+Apply `patch_only/simraiser_v1_2.ips` to your own clean, unheadered ActRaiser (USA), **CRC32 EAC3358D**. Apply to a clean ROM, not over an older hack. Keep the IPS in `patch_only/` to avoid accidental double patching.
 
-The patch archive contains exactly the IPS and README.txt. No commercial ROM or game save is distributed.
+Existing v1.0/v1.1 battery saves are compatible. Back up the save and use native Progress Log/Continue. If the ROM filename changes, copy/import the battery save under the new basename. Do not migrate emulator save states between ROM versions.
 
-## Testing
+The patch ZIP contains only IPS and README.txt. No ROM, game save, emulator or gameplay Lua is distributed. Source remains private.
 
-v1.1 passes 39 staging gates with fresh Mesen placement/recovery, bridge, planner, food/progression, Save/Continue, action-entry, NMI ownership and preview/DMA timing checks. All seven screenshots and the GIF are newly captured from v1.1. Historical v1.0 campaign branches and the ending retain their original hashes; their relevant code is byte-identical. Some diagnostic prerequisites are seeded. This is bounded emulator coverage, not one uninterrupted six-town playthrough or a promise of zero bugs or perfect Angel defense. See [TESTING.txt](TESTING.txt) for counts, overlap and limitations.
+## Verification and forum text
 
-## Forum text
+56 staging gates pass, including counter boundaries, maximum population and save continuity, growth/arrival rules, planner controls, food/progression, native action entry, input/preview ownership, timing and an identical portable rebuild. This is bounded emulator coverage, not a promise of zero bugs or perfect Angel defense. Details and setup are in [TESTING.txt](TESTING.txt).
 
-Ready-to-copy BBCode: [Romhacking.net](forum_posts/romhacking_net_bbcode.txt) | [Retro Game Talk](forum_posts/retrogametalk_bbcode.txt).
-
-[Three-picture reply to the player report](forum_posts/player_reply_v1_1_bbcode.txt).
+Ready-to-copy BBCode: [Romhacking.net](forum_posts/romhacking_net_bbcode.txt) | [RetroGameTalk](forum_posts/retrogametalk_bbcode.txt).

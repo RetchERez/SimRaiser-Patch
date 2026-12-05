@@ -1,77 +1,35 @@
-SIMRAISER v1.1 - BUG REPORT AND CORRECTIONS
-By Retch - December 4, 2026
+SIMRAISER v1.2 - BUG REPORT
+By Retch
 
-REPORT
-A player supplied red Bridge, House and Workshop previews in a developed
-Fillmore. The messages appeared to refer to river crossings or clear ground,
-even where the ground looked suitable. They asked whether these meant they
-should fight Minotaurus.
+CONFIRMED: COMPLETED TOWNS COULD RUN OUT OF GROWTH
+The planner's queue, feedback and arrival paths all required monster-earned
+growth credits. After all four lairs were sealed and remaining credits ran
+out, an otherwise valid home could stay empty indefinitely.
 
-Those are placement refusals, not quest directions. Action stages are an
-intentional part of SimRaiser. The player's save was not supplied, so the
-precise cause of each pictured refusal cannot be established from images.
+Reproduction on v1.1: actual native completed Aitos, food support 280, no
+story hold, one newly placed connected vacant level-3 home. At zero credits,
+five natural hourglasses produce no arrival. The same test with eight initial
+credits produces one native family, population 264->272.
 
-CONFIRMED BUG 1 - MISLEADING BUILDING-LIMIT FEEDBACK
-The native engine has 128 structure records per town, shared by houses,
-production buildings and bridges. When all records were occupied, v1.0's
-preview scan retained the preceding terrain reason. Its action paths did
-the same: houses said NEED CLEAR GROUND, production buildings could say
-NEED CLEAR 2X2 AREA, and legal bridges said NEED A RIVER CROSSING.
+Fix: a shared read-only gate allows the existing credit rule or a town with
+all four lairs sealed. Queue, status and arrival use the same gate. Arrival
+deducts available credits without underflow. Normal story holds, food/capacity,
+vacancy, road/walker identity and modal input ownership remain required.
 
-v1.1 reports TOWN BUILDING LIMIT REACHED in both the preview and action
-paths. It retains native capacity rather than expanding or corrupting the
-record/save tables. Clear an unwanted structure to free a record. Roads,
-trees and rocks still work when all structure records are occupied.
+Verified outcome: all six prepared late-game layouts reach their configured
+caps via twelve actual families each, with native sound, no ongoing resource
+or population writes, and no overflow during three further hourglasses.
+All six retain the result after native Save/cold Continue/town reentry.
+See TESTING.txt for exact initial populations, setup and limitations.
 
-CONFIRMED BUG 2 - AMBIGUOUS BRIDGE REFUSALS
-Wrong native crossing anchors and duplicate crossings shared the same vague
-river message. v1.1 distinguishes NO BRIDGE CROSSING HERE, MOVE ALONG RIVER
-TO CROSS and BRIDGE ALREADY BUILT. It recognizes both existing-bridge tiles
-as well as the native crossing metadata. Technology unlocks, native crossing
-alignment, water protection and actual bridge geometry remain unchanged.
+REQUESTED UI IMPROVEMENT: BUILDING COUNT
+Added BUILDINGS n/128 to the existing two-row Build HUD. The suffix stays
+right-aligned while the whole label moves left at ten and one hundred.
+Placement and clearing across both digit boundaries update correctly;
+full-row redraw removes old characters. Empty houses, production and bridges
+count; roads, trees, rocks and the temple do not use these structure slots.
+The counter restores correctly for every town after native Continue.
 
-OTHER FINDINGS
-- A workshop really needs all four cells of its 2x2 footprint clear; a house
-  needs one suitable cell. These restrictions are intentional, not bugs.
-- A preview cannot determine the exact reason for the player's screenshot
-  without the original save. Capacity is a reproduced explanation, not a
-  claim that their save was inspected.
-- No evidence was found that these messages instruct or block a boss fight.
-- Three old immediate-admission/mandatory-food diagnostic fixtures predate
-  walking settlement and optional food. An old admission run failed with
-  the same 18 cases on released v1.0. They were removed from the current
-  aggregate test list, not counted as successful coverage. Current planner,
-  food-policy and progression checks replace those obsolete expectations.
-- The preview-retention fixture used an assembled address from the older
-  preview layout. It now decodes the installed finalizer call; all six cases
-  pass on v1.1. This was a harness address defect, not a game runtime fix.
-
-REGRESSION METHOD
-The same capacity/bridge regression was run against released v1.0 (red) and
-v1.1 (green). Explicit fixtures supply town records, technology and terrain;
-actual Mesen previews and controller A presses execute placement. The first
-action-feedback write is observed before the HUD context can replace it.
-Rejected transactions preserve semantic terrain, road flags, crossing data,
-native records, vacancy/road state and decoration data across the action.
-
-Zero/127/128-record cases cover houses, workshops and bridges. Separate
-cases cover road/decor placement at capacity, all six towns and bridge
-orientations, a real already-built bridge retry, clearing a vacant home
-and reusing its freed record, and feedback clearing after a valid tool
-selection. Synthetic setup is disclosed; it is not natural campaign play.
-
-FILES
-src/build_preview.py - accurate preview reasons, relocated read-only masks
-src/planner_main.py - explicit full-table house refusal
-src/structures.py - native allocator failure and bridge reasons, compact HUD
-tools/build_candidate.py - mask injection and default v1.1 output naming
-
-ROM SHA-256:
-1251c76669b46dd137d74f0e6ba204846afe8d2273549c66dac6c5211df24068
-ROM CRC32: 5AD8CC26
-
-Relative to current released v1.0, 4,488 bytes differ within the planner,
-preview, structure builder, feedback text, relocated masks/finalizer operand
-and SNES checksum. All other bytes match, including native story/actions,
-settlement/sound, save handling, roads and Angel AI. TESTING.txt describes
-fresh v1.1 coverage separately from historical campaign evidence.
+No additional game defect was found by the completed regression suite.
+Diagnostic setup/snapshot issues were fixed separately and are disclosed in
+TESTING.txt. Finite coverage is not a guarantee of zero bugs.
