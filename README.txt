@@ -1,11 +1,23 @@
-SIMRAISER v1.0
+SIMRAISER v1.1
 By Retch
 
 A native ActRaiser (USA) city-planning hack. No Lua is needed to play.
 You build the town; an autonomous Angel fights and guards it.
 
+NEW IN v1.1
+Fixed misleading placement errors when the native town building table is full.
+Houses, production buildings and bridges share 128 structure slots per town.
+The message now says TOWN BUILDING LIMIT REACHED; clear an unwanted structure
+to free a slot. Roads, trees and rocks do not use those records.
+Bridge messages now distinguish an unsuitable crossing position, an existing
+bridge and the building limit. Move along the river until the preview is green.
+These are placement messages, not instructions to enter a boss stage.
+Action stages remain part of the original adventure.
+Existing v1.0 battery saves are compatible. Back up your save and use the
+native Progress Log/Continue, not an old emulator save state.
+
 INSTALL
-Apply patch_only/simraiser_v1_0.ips to your own clean, unheadered
+Apply patch_only/simraiser_v1_1.ips to your own clean, unheadered
 ActRaiser (USA) ROM (1,048,576 bytes):
 CRC32: EAC3358D
 SHA-1: E8365852CC20178D42C93CD188A7AE9AF45369D7
@@ -34,8 +46,7 @@ and rocks. Green/red previews show whether the selected item fits.
 Road artwork joins neighboring roads and bridge ends; buildings sit beside it.
 Logical road access still reaches adjacent homes. Each town starts with the
 original road loop around its temple; saved edits to that loop are preserved.
-Water and the temple
-are protected. Bridges require the native regional unlock and crossing.
+Water and the temple are protected. Bridges require the native regional unlock and crossing.
 Destroyed building sites can be rebuilt without a separate bulldoze step.
 
 At the hourglass, available villagers walk from the temple along connected
@@ -62,6 +73,9 @@ Existing homes retain their tier; clear/rebuild them to use a higher tier.
 Food-related optional offerings still need their relevant native targets.
 
 VERIFICATION
+Fresh v1.1 placement, bridge, planner, progression, action-entry, Save/Continue,
+input ownership and timing checks pass. The following broader campaign
+branches were completed on v1.0; their relevant code remains byte-identical.
 Tested in Mesen 2.1.1: construction and previews, natural road corners/joins,
 six-town starter loops, visible walking residents and native arrival sound,
 optional-food story thresholds, bridges/rivers, native menus and offerings,
@@ -76,9 +90,9 @@ See TESTING.txt in the GitHub repository for exact scope and limitations.
 Very dense synthetic layouts can briefly pause at growth cycles.
 
 PATCHED ROM IDENTIFICATION
-CRC32: D9FD2C31
-SHA-256: a7a1a05062e54c56912390d119b6e3956c8ff2255006ef2165f709dcd8785a6b
-IPS SHA-256: a96fea70003d49fc723a739f332136148a899aeed68154b5425a5e06ebcb5302
+CRC32: 5AD8CC26
+SHA-256: 1251c76669b46dd137d74f0e6ba204846afe8d2273549c66dac6c5211df24068
+IPS SHA-256: d516aaf39e5ebe88bf3b2b06899bd6779c78aeb6087c244dbfd18d51b9b4467a
 
 This archive contains only the patch and this README. No game ROM, game
 save, emulator state, emulator or gameplay Lua script is included.

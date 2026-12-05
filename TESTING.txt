@@ -1,141 +1,103 @@
-SIMRAISER v1.0 - RELEASE TESTING
-By Retch
-December 3, 2026
+SIMRAISER v1.1 - TESTING
+By Retch - December 4, 2026
 
-RELEASE IDENTIFICATION
+IDENTIFICATION
 Clean unheadered ActRaiser (USA): CRC32 EAC3358D
 Base SHA-1: E8365852CC20178D42C93CD188A7AE9AF45369D7
-Final ROM CRC32: D9FD2C31
-Final ROM SHA-256:
-a7a1a05062e54c56912390d119b6e3956c8ff2255006ef2165f709dcd8785a6b
-IPS SHA-256:
-a96fea70003d49fc723a739f332136148a899aeed68154b5425a5e06ebcb5302
+Patched ROM CRC32: 5AD8CC26
+Patched ROM SHA-256:
+1251c76669b46dd137d74f0e6ba204846afe8d2273549c66dac6c5211df24068
 
-The release ZIP contains exactly README.txt and patch_only/simraiser_v1_0.ips.
-No commercial ROM, downloaded save, emulator state or emulator is published.
-No Lua is needed to play. Lua was used only for emulator test instrumentation
-and controller automation. The source/build repository remains private.
+This is the v1.1 placement-feedback correction to the current public v1.0,
+not a restart from an older build. See BUG_REPORT.txt for reproduced defects.
 
-FINAL UI REFRESH
-The current ROM adds a small SELECT = BUILD hint at the bottom right in
-free SIM. It hides in Build Mode, native menus, dialogue and pickers, and
-returns on exit. The SP text program now terminates before its removed row;
-old literal blanks could wrap over the B in BUILD MODE.
+FRESH MESEN 2.1.1 CHECKS ON THE EXACT v1.1 ROM
+- 15 placement controller cases: 0/127/128 structures for houses, workshops
+  and bridges; bad river anchor, duplicate crossing and land targeting;
+  roads, trees and rocks still work at the structure limit. First action
+  feedback is sampled before HUD normalization. Refusals preserve the model
+  across the actual transaction, not merely the final record count.
+- Four context/recovery checks: valid road selection clears the old error,
+  clearing a vacant home frees a slot, rebuilding uses that slot, and retrying
+  an actually built bridge reports BRIDGE ALREADY BUILT.
+- 120 native bridge transactions across all six towns, all river variants,
+  both bridge tiles, locked technology, wrong alignment, duplicates and
+  protected bridge demolition.
+- Six planner groups: compact/persistent HUD, controls, native-art previews,
+  terrain/footprint reasons, natural connected roads and house admission.
+- Six actual-controller SELECT = BUILD hint and native-menu ownership checks.
+- 574 integrated food-capacity/eligibility/ABI cases.
+- 1,159 native progression contracts, including optional-food quests, road/
+  lair sealing, Act II gates, offerings and extended story conditions.
+- Current aggregate native boundaries/focused tests: 1,921 cases. These include
+  768 road metadata, 120 bridge, 120 lair, 857 story, and 56 Angel/preview
+  contracts. Counts overlap the dedicated suites above; do not add them.
+- 145 NMI input, stack, preview and ownership contracts.
+- 72 demolition/confirmation cases across six towns and boundary record slots.
+- 12 native Act I/II entry and controller checks: movement, sword, jump and
+  pause/resume. These are not twelve fresh complete stage clears.
+- 20 native Save/Continue/extension/legacy/corruption checks, 34 completed
+  Mesen runs, and seven independent semantic payload checks.
+- Existing v1.0 native battery saves cold-Continue and enter Aitos/Northwall
+  on v1.1, preserving progression. Those visits produce new screenshots.
+- Read-only timing: 6,067 preview/native-finish samples and 8,340 DMA samples;
+  no nonblank sample outside VBlank. Preview samples span scanlines 230..261.
+- Independent portable clean-base rebuild matches the release ROM exactly.
+  IPS roundtrip, SNES checksum and patch-only ZIP contents are verified.
 
-Fresh on the current exact ROM: six controller hint/ownership checks, six
-planner groups, 56 focused Angel/preview cases, 145 NMI cases, actual native
-Save/cold Continue/reentry and a read-only 2,300-frame ownership monitor
-with zero modal hint violations. Portable rebuild and IPS roundtrip match.
-Relative to the preceding tested ROM only 817 bytes change: 803 custom
-planner bytes, ten native HUD-string bytes, and four header-checksum bytes.
-All other story/action/settlement/roads/AI/save bytes remain unchanged.
+MEDIA
+Seven new 256x224 PNG screenshots and a new 10-second 256x224 GIF at 10fps
+come from this exact v1.1 ROM. The Fillmore capture starts through native
+Observe People, draws connected roads, places an empty house, then observes
+a native villager walking into it. Population rises from 2 to 6 without food.
+There are no new gameplay-data/clock/resource/CPU writes during the capture.
+The initial post-Act I seed comes from a previously disclosed assisted clear.
+The GIF is silent; v1.0's separately verified native arrival audio code is
+byte-identical in v1.1. Each retained GIF frame matches its new raw capture.
 
-ALL media is freshly captured from this updated ROM: seven native 256x224
-PNG screenshots and a ten-second 256x224/10fps GIF. Every retained GIF frame
-matches its new raw game capture. Aitos/Northwall screenshots cold-load
-native SRAM before new town entry; earlier screenshots are not reused.
+DIAGNOSTIC DISCLOSURES AND FIXTURE CORRECTIONS
+Capacity/bridge fixtures explicitly supply records, terrain and technology;
+they are not natural town progression. Recovery setup positions the cursor
+and tool for each transaction. Native A performs removal/rebuilding; the
+fixture does not supply a free slot for the rebuilding transaction.
+Save-isolation tests suppress monsters; other synthetic tests set CPU,
+eligibility, story or resource prerequisites. No Lua is required to play.
 
-FINAL CORRECTIONS
-- Restored the original twelve-cell road loop around each town's temple.
-- Road artwork joins roads and correctly oriented bridge ends. Adjacent homes
-  retain logical access without adding visual branches into buildings.
-- Kasandora's food-free ceiling is 708, allowing a complete eight-person
-  household at 700 to cross the native strict >700 Tablet threshold.
-- Corrected a processor-flag error in demolition confirmation: vacant homes
-  clear immediately; occupied homes require a deliberate hold in every slot.
+Initial context tests missed short D-pad/R pulses in a densely populated
+synthetic fixture; preserved failures were replaced with explicit cursor/
+tool setup between separately verified controller transactions. Old immediate-
+admission/mandatory-food fixtures are incompatible with walking settlement;
+an admission run failed identically on v1.0. The current aggregate excludes
+those obsolete expectations and uses current planner/food-policy checks.
+The retention fixture now discovers the installed preview finalizer instead
+of jumping to a stale assembled address. No harness failure is counted as a
+passing gameplay test. Raw local runs retain individual hashes and outputs.
 
-PREVIOUS COMPLETE VALIDATION IN MESEN 2.1.1
-The following broader campaign results retain their original recorded ROM
-hashes. They are carried forward by the byte-scope audit, not relabelled as
-fresh full-campaign playthroughs. Planner/56-focused/145-NMI groups were
-also freshly repeated on this update.
-- Six planner groups: controls, compact/contextual HUD, tool previews,
-  placement reasons, natural road artwork, empty-house/route/growth behavior.
-- 574 food capacity, eligibility, ABI and purity cases.
-- 1,159 native story, offering, road/lair and Act II progression contracts.
-- 56 Angel/input/arrow/alignment/cadence and preview retention cases.
-- 145 NMI stack/input/preview ownership contracts.
-- 72 demolition cases across six towns, record slots 0/1/127, vacancy states
-  and initial/confirmation phases, including CPU/register preservation.
-- 20 Save/Continue and extension/legacy/corruption checks, 34 completed
-  emulator runs, plus seven independent semantic payload checks.
-- Controller-cleared temple-ring cell remains grass after native Progress
-  Log, cold Continue and actual town reentry. Player edits remain authoritative.
-- Twelve native Act I/II entry/controller checks: movement, sword, jump and
-  pause/resume. These entry tests do not claim twelve fresh stage clears.
-- Ten dynamic quest saves cold-Continue and reenter on the final ROM;
-  100 independent checks confirm population, holds, offerings and story data.
+UNCHANGED CAMPAIGN EVIDENCE
+The ROM differs from current released v1.0 in 4,488 bytes confined to custom
+planner/preview/builder/feedback code, masks/finalizer operand and checksum.
+Native story/action code, settlement/sound, saves, roads and Angel AI match
+byte for byte. Earlier v1.0 campaign evidence therefore remains relevant but
+is not relabelled as a fresh complete v1.1 playthrough.
 
-VISIBLE SETTLEMENT AND CAMPAIGN CHECKS
-All six towns have a verified native starter loop and visible, audible,
-food-free settlement. Five growth runs are carried forward from the preceding
-candidate after exact binary-difference and no-demolition-input checks;
-Northwall is a fresh final-ROM run. Eligibility/stat setup for this all-six
-diagnostic is explicitly synthetic, with no ongoing healing, clock, food,
-population or growth-credit injections. Northwall's controller was corrected
-to wait for four naturally earned souls before spending a bounded rebuild.
-
-Separate controller-driven campaign branches verify:
-- Fillmore: one continuous process from Observe through connected manual
-  housing, native walking/arrival sound, all four lairs and native Act II.
-- Kasandora: an original population-508 online save, all eleven food buildings
-  removed, twenty-five ordinary new houses, natural population 700->708 and
-  the actual Tablet reward. No older-house tier replacement is needed.
-- Earlier quests: Teddy/Bread/Skull, Music/disputes, crop discovery and actual
-  Wheat conversion, Herb/plague, Pyramid Rain, and Tablet collection/use/
-  native adventure completion. Seven cases seed early prerequisites; three
-  Tablet cases continue an actually earned reward with no new fixtures.
-  Menus, targeting, dialogue, item consumption, holds and saves execute.
-- Northwall: normal controller Act I traversal and Merman defeat, native first
-  residents 0->2, Sun melting with normal SP, connected homes, walking arrival
-  2->6, native Progress Log, cold Continue and Observe reentry preserving four
-  homes. This uses earned checkpoint retries and no resource/CPU/flag edits.
-- Aitos: all three Act II sections, Wheel 24->0, native clear/return, native
-  save, cold Continue and town reentry. The winning fight ends at 7 HP;
-  267 independent checks pass. No artificial resources or stage skips.
-- Death Heim: all six rematches, both Tanzra forms, all six epilogue towns,
-  credits and THE END using native resources and earned checkpoint retries.
-  The normal ending branch has no HP/MP/life/enemy/CPU/progression edits.
-  Native action/ending code is byte-identical between that candidate and the
-  final ROM; the final earned THE END checkpoint is also replayed on final.
-  A historical one-heal experiment is separate and is not this normal clear.
-
-TIMING, BUILD AND PACKAGE
-The continuous native Fillmore run records 16,243 preview timing events and
-22,644 DMA events; all sampled non-blank transfers/events are in VBlank.
-Separate hardware-NMI and settlement lifecycle diagnostics remain identified
-as prerequisite/isolated tests. Unchanged-code predecessor evidence is not
-relabelled as a fresh final-ROM playthrough.
-
-The portable builder recreates the final ROM byte-for-byte from the clean
-USA base. IPS application recreates that same ROM, including expansion.
-SNES header checksum/complement and archive whitelist pass. Eight IPS unit
-tests pass. Media shows actual final-ROM construction, not a mockup:
-the ten-second 256x224 GIF includes connected roads, a green house preview,
-actual placement, a walking villager and population 2->6. It uses 10 fps,
-retaining every other original 20 fps capture frame without pixel/color loss.
-Seven unscaled native screenshots are supplied separately.
+Earlier controller branches verified Fillmore's four lairs and Act II entry,
+Kasandora's food-free 700->708 growth and Tablet, native quest menus/rewards,
+Northwall Act I/Sun/settlement/save, Aitos Act II/Wheel/save, and Death Heim's
+rematches/Tanzra/epilogue/credits/THE END using native resources and earned
+checkpoint retries. Some quest prerequisites were explicitly seeded. Online
+save authors' earlier cheat histories are unknown. Their saves and ROMs are
+not distributed. Historical v1.0 release notes retain their original hashes.
 
 LIMITS
-This is substantial bounded emulator coverage, not one uninterrupted human
-playthrough of every town and side quest, or a promise of zero bugs.
-Northwall's full lair/Fleece chain and regional Act II traversal were not
-newly completed by its partial-save branch. Native entry/gate contracts and
-unchanged native action code are separately checked; inherited online-save
-milestones are not newly earned coverage. Online authors' cheat histories
-are unknown, and their original files remain unchanged.
+This is bounded automated emulator coverage, not one uninterrupted human
+six-town playthrough, universal balance, perfect Angel defense, a hardware
+timing proof, or a promise of zero bugs. Native monsters and disasters can
+destroy homes. Existing houses retain their tier until rebuilt. Very dense
+synthetic layouts can briefly pause at growth cycles. The player's original
+save was not supplied; the screenshots alone do not prove their exact cause.
 
-The Angel is autonomous, not invulnerable. In the earned Northwall branch,
-enemy hits depleted it and a later Skullquake destroyed the new homes.
-The saved population/houses restored correctly before renewed combat;
-the later loss is documented gameplay, not hidden as a save success.
-This release does not claim perfect defense or campaign-wide balance.
-Dense synthetic road/structure layouts can briefly pause at growth cycles.
-Diagnostic failures due to a wrong starting screen, bounded controller
-choreography, old fixture coordinates or a timeout remain preserved and
-are not counted as successful coverage or automatically called game bugs.
-
-ONLINE SAVE SOURCES
-https://www.zophar.net/savestates/snes/actraiser.html
-https://patpend.net/savegame/snes-srm.shtml
-https://www.darrenstruthers.net/SNES_ROMS/
+PUBLISHED CONTENT
+The release ZIP contains only README.txt and patch_only/simraiser_v1_1.ips.
+The public repository contains patch, documentation and native media only.
+Commercial ROMs, saves, emulator states/binaries and source stay unpublished;
+the source repository remains private.
