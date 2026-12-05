@@ -1,81 +1,19 @@
-SIMRAISER v1.3 - BUG REPORT
-By Retch
+SIMRAISER v1.4 BUG REPORT
 
-FIXED: MIRACLE AND ITEM TARGETS COULD MOVE OFFSCREEN
-The v1.2 camera followed coordinates at $7E0DE6/$7E0DE8 during native picker
-ownership. These belonged to another actor and could stay at the temple.
-Native targeting actually moves the Angel at $7E0AEE/$7E0AF0. D-pad movement
-therefore worked, but the player could no longer see the target.
+PURIFY LAND MENU LABEL
 
-Actual v1.2 Rain menus and D-pad input reproduced 220 offscreen failures in
-220 settled visibility samples, without game-memory writes or cheats.
+The Sky Palace menu reuses two rows for option labels. In Sim Only v1.3,
+Purify left cells uncleared when it replaced a longer label such as To Move.
+This could display an extra e. Both Purify labels now fill their remaining
+cells with the game's existing blank-space command.
 
-The fix changes only the two camera coordinate operands. While the native
-picker owns input, the camera follows the player-controlled Angel/target.
-Normal free SIM still follows the independent planner cursor; menus freeze.
-The AI and planner already yield input during native targeting.
+SKY PALACE MUSIC
 
-Choose a miracle in the native menu. During targeting, use the D-pad to move,
-B to confirm, or Y to cancel. Casting/canceling restores the free cursor view.
-Wind and earthquake remain native town-wide operations without a target picker.
-The game does not automatically teleport the Angel to a story destination.
+Mesen reproduced the Sky Palace theme in both versions at the opening,
+while selecting Purify, and after returning from town. The reported
+silence did not reproduce in these checks.
 
-VERIFICATION
-13 controller cases pass on each final edition: Lightning, Rain, Sun, Wind,
-Earthquake, Lightning/Rain cancellation and Rain targeting in all six towns.
-2,420 settled target-visibility samples across 11 picker cases are onscreen.
-384 installed camera contracts cover clamping, modal freeze, picker priority,
-free cursor ownership and preserved registers/flags/scratch memory.
-Native Bread/Teddy, Wheat-field use and Rain/Pyramid story transactions also
-pass through real menus, targeting and effects with declared initial fixtures.
-Wind/earthquake checks establish native SP spending and return, not a complete
-animation/effect audit. Full regression scope is in TESTING.txt.
-
-FIXED: TWO NORTHWALL LAIRS REQUIRED ROADS ON UNBUILDABLE TERRAIN
-
-A full campaign test caught two Northwall lairs whose exact 4x4 footprints
-contain protected terrain. SimRaiser's road-only sealing check looked for
-a temple-connected tile inside each footprint. The original directed command
-can seal the lair from the neighboring plot before building on its footprint.
-
-On the earlier private build, a naturally placed connected road reached
-the northwest lair at (8,11), population reached 14, and the game evaluated the
-seal without accepting it. Bridge technology stayed locked. Valid Sun and
-Lightning casts did not turn the lair footprint into buildable land. The
-eastern lair has the same issue after crossing the river.
-
-The revised build accepts a temple-connected path touching the northwest
-lair's east border or the eastern lair's south border. The native seal still
-uses the original lair position and population threshold. Bridge unlock and
-water protection are preserved.
-
-The same saved state, on both revised editions, sealed the northwest lair
-and earned Bridge. The old build and a revised disconnected-road check
-retained the block. The controlled Sim Only continuation crossed a native
-bridge, used Sun on snow, sealed all four lairs and earned and completed
-Northwall Act II. Its earlier test setup provided one Bomb, and the actual
-road, miracle, seal and bridge checks used controller input. All 128
-controlled graph cases passed, including the two newly confirmed approaches.
-
-The revision changes the shared road routine and the SNES checksum. The
-Standard miracle-camera correction and Sim Only native progression handoffs
-continue to be tested separately. See TESTING.txt for evidence and scope.
-
-FIXED: SIM ONLY COULD CLEAR ALL SIX REGIONS WITHOUT RAISING DEATH HEIM
-
-The skip previously completed Act II and loaded the current town directly.
-That missed the US game's final action-departure event, which raises the
-island and opens the Palace announcement after the sixth clear. A fresh
-controller-driven campaign reproduced the invisible island after a valid
-Progress Log and cold Continue. Prepared ending saves already had the island
-flag and did not expose the problem.
-
-The revised Sim Only patch checks all six completion counters after a
-regional purification. The sixth Act II clear stages the native island
-reveal. The Palace delivers its original announcement and an existing reveal
-does not replay. Test fixtures verified all six choices for the final region.
-The fresh campaign replayed Northwall's last purification using its own
-native save from before that clear. Draft saves already stranded after all
-six clears require a battery save from before the last purification.
+Earlier fixes
+https://github.com/RetchERez/SimRaiser-Patch/blob/v1.3/BUG_REPORT.txt
 
 Special thanks to kaine23 for being supportive and finding bugs.

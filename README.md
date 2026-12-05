@@ -1,19 +1,24 @@
-# SimRaiser v1.3
+# SimRaiser v1.4
 
 By Retch
 
 Build your own ActRaiser towns while the Angel patrols and fights. Place roads, empty homes, production buildings, bridges, trees and rocks. Connected roads let villagers move in at the hourglass.
 
-[**Download both patches and README**](https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.3/simraiser_v1_3_release.zip) · [Installation and controls](README.txt) · [Screenshots and GIFs](https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.3/simraiser_v1_3_media.zip)
+[**Download both patches and README**](https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.4/simraiser_v1_4_release.zip) · [Installation and controls](README.txt) · [Screenshots and GIFs](https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.3/simraiser_v1_3_media.zip)
 
 | Standard | Sim Only |
 |---|---|
 | Keep the original action stages. | Use Purify Land to advance through the original town stories and ending. |
 | ![Standard road, house placement and villager arrival](media/simraiser_v1_3_building_10s.gif) | ![Sim Only road, house placement and villager arrival](media/simraiser_v1_3_sim_only_building_10s.gif) |
 
-Both demos run for 10 seconds at the SNES's native 256 × 224 resolution.
+Both demos were recorded on v1.3 and run for 10 seconds at native 256 × 224.
 
-## What's new
+## v1.4 changelog
+
+- Fixed the extra letter in Sim Only's **Purify Land** label. Switching Sky Palace menu options now clears leftover letters on both lines.
+- Verified the Sky Palace theme in Mesen during a fresh start, in the Purify menu, and after returning from a town.
+
+## Features added in v1.3
 
 - **Miracle targeting** keeps the Angel and target visible when aiming Rain, Lightning, Sun or an offering. During targeting, use the D-pad to move, B to confirm and Y to cancel.
 - **Northwall lairs** seal when connected roads reach their accessible edges. The northwest lair takes an east-side approach, and the eastern lair takes a south-side approach.
@@ -21,7 +26,7 @@ Both demos run for 10 seconds at the SNES's native 256 × 224 resolution.
 
 ## Install and play
 
-Apply one IPS to a clean, unheadered **ActRaiser (USA)** ROM with CRC32 **EAC3358D**. The ZIP includes `patch_only/simraiser_v1_3_standard.ips`, `patch_only/simraiser_v1_3_sim_only.ips`, and `README.txt`.
+Apply one IPS to a clean, unheadered **ActRaiser (USA)** ROM with CRC32 **EAC3358D**. The ZIP includes `patch_only/simraiser_v1_4_standard.ips`, `patch_only/simraiser_v1_4_sim_only.ips`, and `README.txt`.
 
 | Build controls | Action |
 |---|---|
@@ -31,7 +36,7 @@ Apply one IPS to a clean, unheadered **ActRaiser (USA)** ROM with CRC32 **EAC335
 | A | Place the selected item. Hold A to paint roads. |
 | B | Leave Build Mode |
 
-Use the game's Progress Log and Continue to move an existing v1.0 through v1.2 battery save to v1.3. See [README.txt](README.txt) for save migration, building limits and the two editions.
+Use the game's Progress Log and Continue to move an existing v1.0 through v1.3 battery save to v1.4. See [README.txt](README.txt) for save migration, building limits and the two editions.
 
 ## Screenshots
 
@@ -43,7 +48,7 @@ Use the game's Progress Log and Continue to move an existing v1.0 through v1.2 b
 
 [See all nine screenshots](media/screenshots) · [See all six maximum-population towns](media/max_population)
 
-Both editions passed population-cap and save/reload checks in all six towns. Read the [testing notes](TESTING.txt), [bug fixes](BUG_REPORT.txt) and [Sim Only progression notes](SIM_ONLY_ANALYSIS.txt).
+Both editions passed population-cap and save/reload checks in all six towns for [v1.3](https://github.com/RetchERez/SimRaiser-Patch/releases/tag/v1.3). Read the [testing notes](TESTING.txt), [bug fixes](BUG_REPORT.txt) and [Sim Only progression notes](SIM_ONLY_ANALYSIS.txt).
 
 Ready-to-copy forum posts are available for [Romhacking.net](forum_posts/romhacking_net_bbcode.txt) and [RetroGameTalk](forum_posts/retrogametalk_bbcode.txt).
 
