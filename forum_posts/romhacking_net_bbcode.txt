@@ -1,47 +1,61 @@
 [b]Build the town. Let the Angel defend it.[/b]
 
-SimRaiser changes ActRaiser's simulation into a hands-on town-building game. You decide where the roads, homes and other structures go, while an autonomous Angel patrols and fights monsters. The original action stages remain part of the adventure.
+SimRaiser turns ActRaiser's simulation into a hands-on town-building game. You decide where roads, homes and other structures go while the Angel patrols and fights monsters on its own. The original action stages are still part of the adventure.
+
+[b]What's new in v1.2[/b]
+
+- Fixed completed towns running out of growth after all four monster lairs were sealed. Suitable homes can now keep filling without needing more monster kills.
+- Added [b]BUILDINGS n/128[/b] to Build Mode so you can see how many building slots are used. It updates when buildings are placed or cleared, and adjusts neatly at 10 and 100.
+- Tested all six towns to their configured population caps in Mesen, including walking villagers, the original arrival sound and native Save/Continue.
+- Updated screenshots, building demonstration and documentation.
+
+The clearer placement messages from v1.1 are included. Blocked ground, unsuitable crossings, existing bridges and a full building list have separate messages. These are building warnings, not instructions to fight a boss.
+
+Houses, production buildings and bridges share 128 building slots per town. Empty homes use a slot too. Clear an unwanted building to make room. Roads, trees, rocks and the temple don't use these slots.
 
 [b]Plan and build your own town[/b]
 
 - Place roads, empty houses, production buildings, unlocked bridges, trees and rocks.
-- Build freely without spending SP. Miracles retain their original SP costs.
+- Build freely without spending SP. Miracles keep their original SP costs.
 - Move a separate cursor one cell at a time. The camera stays with your cursor instead of following the Angel.
-- Use green/red previews to see whether the selected item can be placed. Larger structures need enough clear space for their entire footprint.
-- Create roads with connected straights, corners, junctions and crossings. Each temple starts with its original surrounding road loop.
-- Rebuild destroyed building sites without a separate bulldozing step.
+- Use green/red previews to see whether something can be placed. Houses need one clear square, while larger production buildings need four clear squares in a 2x2 area.
+- Create connected roads with straights, corners, junctions and crossings. Each temple starts with its original surrounding road loop.
+- Rebuild destroyed building sites without clearing the ruins first.
 
-The town no longer places buildings for you. You choose the layout, and additional native structures become available as the town progresses. Rivers and the temple remain protected; bridges require the town's normal technology unlock and a suitable crossing.
+The town no longer places buildings for you. You choose the layout, and more native structures become available as the town progresses.
 
-[b]New in v1.2[/b]
-
-Completed towns can keep filling homes after all four monster lairs are sealed, even if their remaining growth credits run out. Houses still need connected roads, room under the population cap and no active story hold. Food is still needed for full population potential.
-
-A small BUILDINGS n/128 counter shows how many building slots are used. It updates when you place or clear a building, and shifts neatly as the number grows from 9 to 10 or 99 to 100. It shares the existing two-row Build display with your tool and controls.
-
-All six towns were tested to their configured population caps in Mesen, including native walking villagers, arrival sound and Save/Continue. These tests use prepared late-game layouts; exact setup and coverage are documented in the testing notes.
-
-Placement messages now distinguish the town building limit from blocked ground. Houses, production buildings and bridges share the native limit of 128 structures per town; roads and decorations do not use those records. Clear an unwanted structure to free a slot.
-
-Bridge feedback also distinguishes an unsuitable crossing position from a crossing that already has a bridge. Move along the river until the preview turns green. These are placement messages, not instructions to fight a boss.
+Rivers and the temple remain protected. Bridges require the town's normal technology unlock and a suitable crossing position. Move the cursor along the river until the preview turns green.
 
 [b]Empty houses become living neighborhoods[/b]
 
-Every new house starts empty. At the hourglass, available villagers walk from the temple along connected roads and move into vacant homes. Population increases when they arrive, accompanied by the original growth sound.
+Every new house starts empty. At the hourglass, available villagers walk from the temple along connected roads and move into vacant homes. Population increases when they arrive, with the original growth sound.
 
-A road connection matters: an isolated house will remain empty. While lairs remain open, the Angel earns growth credits by defeating monsters. Once all four lairs are sealed, peaceful growth can continue without those credits. The town's story conditions still apply.
+An isolated house will stay empty, so make sure its road connects back to the temple. While monster lairs remain open, moving in depends on growth credits earned by the Angel defeating monsters. Once all four lairs are sealed, peaceful growth can continue without those credits. Available housing, population capacity and the town's story conditions still apply, so a new house won't always fill straight away.
 
-Food buildings are optional for ordinary growth and progression. They extend the town's population capacity and are needed to reach its full population potential.
+Food buildings are optional for ordinary growth and progression. They let the town support more people and are needed to reach its full population potential.
+
+[b]Growing a full town[/b]
+
+With enough connected level-3 homes, productive food buildings and the town's problems resolved, the configured full population caps are:
+
+- [b]Fillmore:[/b] 922
+- [b]Bloodpool:[/b] 890
+- [b]Kasandora:[/b] 906
+- [b]Aitos:[/b] 754
+- [b]Marahna:[/b] 538
+- [b]Northwall:[/b] 650
+
+These are SimRaiser's caps. Using all 128 slots doesn't automatically reach them; your mix of homes, production buildings and bridges matters. Level-3 homes hold eight residents. Existing lower-tier homes need to be cleared and rebuilt to use a newly unlocked tier.
 
 [b]Protect the town and seal monster lairs[/b]
 
-The Angel independently patrols and fights while you build. Monsters and native disasters can still damage the town, so the Angel's defense is useful rather than invulnerable.
+The Angel patrols and fights while you build. It can still get hit, and monsters or disasters can occasionally damage the town. You may need to repair roads or rebuild homes after an attack.
 
-A monster lair can be sealed once the town has at least 10 residents and a road connected to the temple reaches the lair's area. An occupied house directly beside the lair is not required. The original sealing events and rewards remain in use.
+A monster lair can be sealed once the town has at least 10 residents and a road connected to the temple reaches the lair's area. You don't need an occupied house directly beside it. The original sealing events and rewards remain in use.
 
 [b]The ActRaiser adventure continues[/b]
 
-Native miracles, discoveries, offerings, dialogue, story events and action stages remain part of the game. Build your settlements, deal with each region's problems and continue the adventure through the original progression.
+Miracles, discoveries, offerings, dialogue, story events and action stages remain part of the game. Build your settlements, help each region through its problems and continue the original adventure.
 
 [b]Controls[/b]
 
@@ -52,22 +66,38 @@ Native miracles, discoveries, offerings, dialogue, story events and action stage
 - [b]B:[/b] Leave Build Mode.
 - [b]Clearing occupied homes:[/b] Choose the clearing tool and briefly hold A to confirm removal.
 
-A small [b]SELECT = BUILD[/b] hint appears during free town play so you can see how to begin. Native menus and dialogue retain their normal controls.
+A small [b]SELECT = BUILD[/b] hint appears during free town play so you can see how to begin. Native menus and dialogue keep their normal controls.
 
 [b]Installation and saves[/b]
 
-Apply the IPS patch to your own clean, unheadered ActRaiser (USA) ROM, CRC32 EAC3358D. No gameplay Lua script is required.
+Apply patch_only/simraiser_v1_2.ips to your own clean, unheadered ActRaiser (USA) ROM.
 
-Apply the patch to a clean ROM, not over an older SimRaiser build. Keep the IPS inside patch_only/ rather than beside an already patched ROM with the same filename. Existing v1.0/v1.1 battery saves are compatible. Back up your save and use the game's Progress Log and Continue when moving between builds. If the ROM filename changes, copy your battery save to match the new name or use your emulator's save-import option. Full installation details are included in README.txt.
+[b]Base ROM CRC32:[/b] EAC3358D
+
+Apply the patch to a clean ROM, not over an older SimRaiser build. No gameplay Lua script is required.
+
+Keep the IPS inside patch_only/ so your emulator doesn't accidentally apply it again to an already patched ROM with the same filename. The download contains only the patch and README.txt.
+
+Existing v1.0/v1.1 battery saves are compatible. Back up your save and use the game's Progress Log and Continue when switching versions. If the ROM filename changes, copy or rename the battery save to match, or use your emulator's save-import option. Don't carry emulator save states between ROM versions. Full installation details are included in README.txt.
+
+[b]Testing[/b]
+
+All six towns reached their configured caps in Mesen, each with 12 actual family arrivals and 12 native growth sounds. They stayed at their caps through three more hourglasses and retained their population and building layouts after native Save, cold Continue and town reentry.
+
+These tests used prepared late-game layouts, not six fresh campaigns from population two. After setup, villagers and growth ran without ongoing population or resource injections. Placement, counter transitions, bridges, controls, food and progression rules, action-stage entry, saves and timing also received fresh checks. Full coverage and limitations are documented below.
 
 [b]Gameplay and project links[/b]
+
+[url=https://github.com/RetchERez/SimRaiser-Patch/releases/tag/v1.2]Download SimRaiser v1.2 - IPS and README[/url]
 
 [url=https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.2/simraiser_v1_2_building_10s.gif]Watch the building demonstration - 10 seconds at native 256x224[/url]
 
 [url=https://github.com/RetchERez/SimRaiser-Patch/tree/v1.2/media/screenshots]View all seven native-resolution v1.2 screenshots[/url]
 
-[url=https://github.com/RetchERez/SimRaiser-Patch/releases/tag/v1.2]SimRaiser v1.2 release and downloads[/url]
+[url=https://github.com/RetchERez/SimRaiser-Patch/tree/v1.2/media/max_population]View all six towns at maximum population[/url]
 
-[url=https://github.com/RetchERez/SimRaiser-Patch/blob/v1.2/TESTING.txt]Mesen testing notes, maximum-population results and coverage[/url]
+[url=https://github.com/RetchERez/SimRaiser-Patch/blob/v1.2/TESTING.txt]Mesen testing notes and coverage[/url]
+
+[url=https://github.com/RetchERez/SimRaiser-Patch/blob/v1.2/BUG_REPORT.txt]v1.2 bug report and fixes[/url]
 
 [b]SimRaiser v1.2 - By Retch[/b]
