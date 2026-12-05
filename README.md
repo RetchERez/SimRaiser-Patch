@@ -4,7 +4,7 @@ By Retch
 Build your own ActRaiser towns while the Angel patrols and fights.
 A native SNES hack for **ActRaiser (USA)**. No gameplay Lua is required.
 
-[**Download v1.2 - IPS and README**](https://github.com/RetchERez/SimRaiser-Patch/releases/tag/v1.2) | [Installation and controls](README.txt) | [Testing](TESTING.txt) | [Bug report](BUG_REPORT.txt)
+[**Download v1.2 - IPS and README**](https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.2/simraiser_v1_2_release.zip) | [Installation and controls](README.txt) | [Testing](TESTING.txt) | [Bug report](BUG_REPORT.txt)
 
 ![Actual road placement, empty house and walking arrival](media/simraiser_v1_2_building_10s.gif)
 
@@ -60,7 +60,7 @@ Occupied homes require a short hold to confirm clearing. Miracles keep their nat
 | **Aitos at 754** | **Northwall at 650** |
 | ![Aitos maximum](media/screenshots/06_aitos_town.png) | ![Northwall maximum](media/screenshots/07_northwall_town.png) |
 
-[Download all seven screenshots, six maximum-town images and the GIF](https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.2/simraiser_v1_2_media.zip).
+[Download the optional media and forum kit: all screenshots, GIF, BBCode and detailed notes](https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.2/simraiser_v1_2_media.zip).
 
 ## Install and update
 
