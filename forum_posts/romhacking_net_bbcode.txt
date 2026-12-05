@@ -13,6 +13,12 @@ SimRaiser changes ActRaiser's simulation into a hands-on town-building game. You
 
 The town no longer places buildings for you. You choose the layout, and additional native structures become available as the town progresses. Rivers and the temple remain protected; bridges require the town's normal technology unlock and a suitable crossing.
 
+[b]New in v1.1[/b]
+
+Placement messages now distinguish the town building limit from blocked ground. Houses, production buildings and bridges share the native limit of 128 structures per town; roads and decorations do not use those records. Clear an unwanted structure to free a slot.
+
+Bridge feedback also distinguishes an unsuitable crossing position from a crossing that already has a bridge. Move along the river until the preview turns green. These are placement messages, not instructions to fight a boss.
+
 [b]Empty houses become living neighborhoods[/b]
 
 Every new house starts empty. At the hourglass, available villagers walk from the temple along connected roads and move into vacant homes. Population increases when they arrive, accompanied by the original growth sound.
@@ -50,12 +56,12 @@ Keep the IPS inside patch_only/ rather than beside an already patched ROM with t
 
 [b]Gameplay and project links[/b]
 
-[url=https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.0/simraiser_v1_0_building_10s.gif?v=1.0-hint]Watch the building demonstration - 10 seconds at native 256x224[/url]
+[url=https://github.com/RetchERez/SimRaiser-Patch/releases/download/v1.1/simraiser_v1_1_building_10s.gif?v=1.1]Watch the building demonstration - 10 seconds at native 256x224[/url]
 
 [url=https://github.com/RetchERez/SimRaiser-Patch/tree/main/media/screenshots]View all seven native-resolution screenshots[/url]
 
-[url=https://github.com/RetchERez/SimRaiser-Patch/releases/tag/v1.0]SimRaiser v1.0 release and downloads[/url]
+[url=https://github.com/RetchERez/SimRaiser-Patch/releases/tag/v1.1]SimRaiser v1.1 release and downloads[/url]
 
 [url=https://github.com/RetchERez/SimRaiser-Patch/blob/main/TESTING.txt]Mesen testing notes and coverage[/url]
 
-[b]SimRaiser v1.0 - By Retch[/b]
+[b]SimRaiser v1.1 - By Retch[/b]
