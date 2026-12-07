@@ -1,20 +1,86 @@
-SIMRAISER v1.4 TESTING
+SIMRAISER v1.5 VERIFICATION
 
-The v1.3 menu reproduced the extra trailing letter when switching from
-To Move to Purify Land. On v1.4, both Purify menu labels cleared the old
-text when selected. The build HUD, previews, controls and placement
-messages passed the planner regressions.
+PATCHED US ROMS
+Standard  CRC32 1A825BEA
+SHA-256   d1e2cc1d1222ebe5893dfa218aba4edcd3cedbd0c99d251db972025c929c8703
+Sim Only  CRC32 83763609
+SHA-256   aa1f224fcf3cc65cbeb9334ef7b0130f52e5252b473d1e6f3509336bf4d2250f
 
-Sim Only passed all 44 progression checks, covering regional
-purifications, blocked entries, Death Heim's reveal and the credits.
+The repository and standalone builders produce identical binaries and IPS
+files. Each IPS applies independently to the clean US base, CRC32 EAC3358D.
+The earlier v1.4 builds retain their original hashes.
 
-Mesen produced the Sky Palace theme during a fresh start, in the
-Purify menu and after returning from a town on v1.3 and v1.4.
+TEMPLE DIALOGUE CURSOR
+The earlier v1.5 build drew part of the town's native targeting square at
+the bottom-right of the temple scene. A Fillmore story fixture followed the
+native Listen command into the temple and reproduced the corner in OAM.
+Both patched editions pass that same test with no corners over the visible
+temple dialogue. The town cursor returns when the dialogue closes.
+Both editions also passed Lightning and Rain aiming, casting and cancellation,
+the live spell point display, and road placement at zero SP on the final ROMs.
+Both packaged IPS files rebuild the tested ROMs. The binary changes are
+confined to the temple cursor guard and ROM checksum.
 
-Both shipped IPS files reproduce the verified ROMs from the clean USA
-base. The portable builders also reproduced both ROMs byte for byte.
+FIRST v1.5 BUILD VERIFICATION
+The checks below were run before the temple-only cursor fix. The earlier
+Standard and Sim Only ROMs had CRC32 values 1F438AEB and 40A9003B respectively.
 
-v1.3 campaign and population coverage
-https://github.com/RetchERez/SimRaiser-Patch/blob/v1.3/TESTING.txt
+ANGEL DEFENSE
+A prepared, completed Kasandora town has 113 occupied homes and four sealed
+lairs. Old patrol extent was X 212–300 and Y 260–348. Both v1.5 editions
+reached X 74–438 and Y 140–470 with the planner camera stationary.
+
+A separate actor fixture restores one native dragon near the far north end.
+The old Angel picked it up at frame 830, after it entered the lower half.
+Both v1.5 Angels acquired it at frame 4 from 322 pixels away. The native
+arrow hit offscreen at frame 258. The full-strength dragon survived two hits
+in all editions. One home burned during the v1.5 fixture and all homes
+survived in v1.4. The separate wounded-dragon case seeded two prior hits. It
+verified the native kill at frame 258 offscreen and preserved all 113 homes
+in both v1.5 editions.
+
+Standard passed the existing native shot cadence, HP/projectile gates,
+alignment and native controller wrapper tests. These use explicit emulator
+fixtures for actor positions, available arrows and starting HP.
+
+Both editions passed the existing build entry, placement, counter, growth,
+arrival, NMI and save checks. Standard also passed action-stage entry and
+control checks for all 12 regional stages. Each edition passed 13 native
+miracle targeting, cancel and SP checks, including Rain in all six towns.
+
+SPELL POINTS
+Both editions passed Mesen tilemap checks in free play, Build Mode and the
+native town menu. The displayed SP follows live RAM, including the change
+from 7 to 8 after a native kill. During the isolated construction test, the
+controller placed a road and both native road tile writes occurred at 0 SP.
+
+SIM ONLY GROWTH
+A fresh Sim Only run started Fillmore with two settlers and zero growth
+credits after Purify Land. Native monster kills funded the first move-in,
+and Fillmore reached six residents with all four lairs open. The native
+action-score converter never ran during that test.
+
+An earned Northwall checkpoint exercised the native Bomb recovery after a
+Skull earthquake. Normal settlement resumed, all four lairs were sealed,
+and the town requested Act II with 934 growth credits in reserve. A separate
+no-item run reached its first household more slowly.
+
+The Northwall recovery then accepted Purify Land, retained its growth credits
+and revealed Death Heim through the native announcement.
+
+Sim Only passed 43 progression and eligibility fixtures plus the final
+farewell and credits. The first ending probe hit its wall-clock limit in the
+credits. The exact same ROM and fixture completed the second run with a higher
+emulator timeout, visiting all six towns in order before reaching the ending.
+Native Progress Log and cold Continue also passed for all twelve regional
+Purify Land clears and the first-home save case.
+
+POPULATION CAPS
+Both editions reached the configured population caps using prepared late-game
+layouts with all four lairs sealed and zero remaining growth credits.
+Fillmore 922, Bloodpool 890, Kasandora 906, Aitos 754, Marahna 538, Northwall 650.
+Each town admitted twelve real households, played the original arrival sound
+each time, held the cap for three more hourglasses, then kept its population
+and layout after Progress Log, cold Continue and Observe People.
 
 Special thanks to kaine23 for being supportive and finding bugs.

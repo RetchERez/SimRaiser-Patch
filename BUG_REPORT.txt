@@ -1,19 +1,23 @@
-SIMRAISER v1.4 BUG REPORT
+SIMRAISER v1.5 BUG REPORT
 
-PURIFY LAND MENU LABEL
+KASANDORA PATROL COVERAGE
+In the earlier build, the Angel's patrol stayed close to the center of town
+and missed distant threats near occupied homes. The new routes use the area
+your homes occupy and can respond to threats farther out. In the prepared
+Kasandora test, the Angel patrolled the developed area and hit an offscreen
+dragon while the planner camera stayed put.
 
-The Sky Palace menu reuses two rows for option labels. In Sim Only v1.3,
-Purify left cells uncleared when it replaced a longer label such as To Move.
-This could display an extra e. Both Purify labels now fill their remaining
-cells with the game's existing blank-space command.
+ARROWS AND THE PLANNER CAMERA
+The original arrow lifetime used the visible viewport to retire a projectile.
+That could end a shot far from the player-controlled camera. Arrow range
+now follows the Angel and remains bounded.
 
-SKY PALACE MUSIC
+YELLOW MARKER IN THE TEMPLE
+The native targeting square could show up in the corner of temple dialogue.
+It now stays hidden during the temple conversation. Both editions passed
+the Fillmore temple, cursor return and Lightning and Rain targeting checks.
 
-Mesen reproduced the Sky Palace theme in both versions at the opening,
-while selecting Purify, and after returning from town. The reported
-silence did not reproduce in these checks.
-
-Earlier fixes
-https://github.com/RetchERez/SimRaiser-Patch/blob/v1.3/BUG_REPORT.txt
+See TESTING.txt for the exact scope and ROM checksums.
+Earlier fixes are documented in the v1.4 release.
 
 Special thanks to kaine23 for being supportive and finding bugs.
