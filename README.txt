@@ -1,21 +1,24 @@
-SIMRAISER v1.4
+SIMRAISER v1.5
 By Retch
 
 Build your own ActRaiser towns while the Angel patrols and fights monsters.
 
 WHAT CHANGED
-Sim Only's Sky Palace menu now spells Purify Land correctly. The title and
-action labels clear both lines when you switch menu options, which removes the
-extra letter inherited from a longer label such as To Move.
+The Angel patrols a wider area as your town grows and prioritizes monsters
+near homes. His arrows can reach enemies outside the player's view. He
+still needs time to travel, aim and recover from damage.
 
-The Sky Palace theme played during a fresh start, in the Purify Land menu,
-and after returning from a town in both v1.3 and v1.4 Mesen checks.
+The town HUD shows your current and maximum SP for miracles, including
+while you build. Roads, homes and other construction are free.
+
+The yellow targeting marker stays hidden during temple conversations. It
+reappears when you return to town or start aiming a miracle.
 
 CHOOSE YOUR PATCH
 Standard keeps the original action stages.
-  patch_only/simraiser_v1_4_standard.ips
+  patch_only/simraiser_v1_5_standard.ips
 Sim Only lets you clear action stages through Purify Land in the Sky Palace.
-  patch_only/simraiser_v1_4_sim_only.ips
+  patch_only/simraiser_v1_5_sim_only.ips
 
 In Sim Only, clearing a region's first stage opens its town. Build the town,
 seal lairs and solve local story problems to unlock its second stage. Clear
@@ -32,7 +35,7 @@ Start from the clean ROM each time you switch editions. Keep the IPS files in
 patch_only/ to avoid emulator auto-patching. The game runs without Lua.
 
 When updating, back up your battery save, then use Progress Log on the old
-build and Continue on v1.4. If the ROM filename changes, copy or import the
+build and Continue on v1.5. If the ROM filename changes, copy or import the
 battery save under the matching filename. Use battery saves for upgrades.
 
 CONTROLS AND TOWN PLAY
@@ -42,16 +45,22 @@ Hold A while moving to paint roads. With the clearing tool selected, briefly
 hold A to remove an occupied home. Green previews show valid placement.
 
 Build homes along roads connected to the temple. Villagers move in at the
-hourglass. Farms extend population capacity. Roads and houses are free to
-build. Miracles still cost SP. Use D-pad to aim a targeted miracle, B to
-confirm and Y to cancel. The camera returns to your town cursor afterward.
+hourglass. The Angel earns growth credits by defeating monsters. Once all
+four lairs are sealed, settlement can continue with zero growth credits.
+All six towns can reach their population caps in Sim Only. Connect enough
+homes, add food production and resolve the town's story problems.
+
+Use D-pad to aim a targeted miracle, B to confirm and Y to cancel. The
+camera returns to your town cursor afterward.
 
 In Northwall, approach the northwest lair from its east edge and the eastern
 lair from its south edge with temple-connected roads. The eastern approach
-requires the normal bridge unlock.
+requires the normal bridge unlock. If Skull earthquakes keep undoing early
+settlement, a Bomb offering can clear nearby monsters and free growth credits
+to help rebuild.
 
 PATCHED ROM CRC32
-Standard  C45B21EA
-Sim Only  2EFE9442
+Standard  1A825BEA
+Sim Only  83763609
 
 Special thanks to kaine23 for being supportive and finding bugs.
