@@ -1,86 +1,99 @@
-SIMRAISER v1.5 VERIFICATION
+SIMRAISER v1.6 | LOCAL VERIFICATION
 
-PATCHED US ROMS
-Standard  CRC32 1A825BEA
-SHA-256   d1e2cc1d1222ebe5893dfa218aba4edcd3cedbd0c99d251db972025c929c8703
-Sim Only  CRC32 83763609
-SHA-256   aa1f224fcf3cc65cbeb9334ef7b0130f52e5252b473d1e6f3509336bf4d2250f
+Standard patched ROM SHA-256
+74c7af21019812ad1021509c5a7596e09dbde1a3aedee20432068b96bf2a727a
 
-The repository and standalone builders produce identical binaries and IPS
-files. Each IPS applies independently to the clean US base, CRC32 EAC3358D.
-The earlier v1.4 builds retain their original hashes.
+Sim Only patched ROM SHA-256
+274cd7205e1cc7c9d3e9ddb963783011abe39595818c175b0bcf02f1419ac8f7
 
-TEMPLE DIALOGUE CURSOR
-The earlier v1.5 build drew part of the town's native targeting square at
-the bottom-right of the temple scene. A Fillmore story fixture followed the
-native Listen command into the temple and reproduced the corner in OAM.
-Both patched editions pass that same test with no corners over the visible
-temple dialogue. The town cursor returns when the dialogue closes.
-Both editions also passed Lightning and Rain aiming, casting and cancellation,
-the live spell point display, and road placement at zero SP on the final ROMs.
-Both packaged IPS files rebuild the tested ROMs. The binary changes are
-confined to the temple cursor guard and ROM checksum.
+PALACE MAP AND BATTERY SAVES
+Both packaged editions passed twelve cold-Continue checks in Mesen, one
+saved layout per town per edition. Each check inspected the actual Mode 7
+map before any town was entered. The checks cover saved roads, original
+roads, cleared-road markers, house tiers, bridges, and production buildings.
+The six featured layouts account for 911 player roads, 587 houses, and
+40 bridges and production buildings per edition. Other regions in each
+save were also checked. The battery inputs were copies of prepared v1.5
+late-game saves with preserved native story and population records.
 
-FIRST v1.5 BUILD VERIFICATION
-The checks below were run before the temple-only cursor fix. The earlier
-Standard and Sim Only ROMs had CRC32 values 1F438AEB and 40A9003B respectively.
+Old-save Aitos initially reproduced 12 of 152 saved roads before Observe.
+The packaged candidates draw all 152 before Observe in both editions.
 
-ANGEL DEFENSE
-A prepared, completed Kasandora town has 113 occupied homes and four sealed
-lairs. Old patrol extent was X 212–300 and Y 260–348. Both v1.5 editions
-reached X 74–438 and Y 140–470 with the planner camera stationary.
+HOUSE REPLACEMENT AND GROWTH
+A manual tier-2 placement in an earlier build reproduced a tier-2 record
+and preview with tier-1 finished art. The native redraw read stale cached
+action data. Preview and placement now share a bounded tier calculation.
+Finished redraw reads the actual structure record. Tier 1, 2 and 3 and the
+out-of-range inputs 0 and 4 passed preview, saved tier and rendered art checks.
+Those boundary checks explicitly staged the town tech value.
 
-A separate actor fixture restores one native dragon near the far north end.
-The old Angel picked it up at frame 830, after it entered the lower half.
-Both v1.5 Angels acquired it at frame 4 from 322 pixels away. The native
-arrow hit offscreen at frame 258. The full-strength dragon survived two hits
-in all editions. One home burned during the v1.5 fixture and all homes
-survived in v1.4. The separate wounded-dragon case seeded two prior hits. It
-verified the native kill at frame 258 offscreen and preserved all 113 homes
-in both v1.5 editions.
+On both packaged editions, a controller cleared an occupied tier-1 Aitos
+home and placed a tier-3 replacement on the same tile. The setup only
+positioned the build cursor. We checked the actual town tilemap, saved
+with Progress Log, cold-loaded the new saves, and verified the replacement
+on the Palace map before Observe.
 
-Standard passed the existing native shot cadence, HP/projectile gates,
-alignment and native controller wrapper tests. These use explicit emulator
-fixtures for actor positions, available arrows and starting HP.
+The game clock changed from 720 to 576 town ticks per cycle. In the same
+Aitos timing fixture it took 1703 versus 1371 emulator frames between
+hourglasses and stayed at the cap. The save regression suite also saw a
+connected home fill and persist after Continue. Those isolation runs use
+an assisted starter, staged cursor placement, bridged technology and a
+disclosed seed for souls when needed. Hourglass-linked recovery and story
+checks also run more often. Arrival, road, and capacity gates still apply.
 
-Both editions passed the existing build entry, placement, counter, growth,
-arrival, NMI and save checks. Standard also passed action-stage entry and
-control checks for all 12 regional stages. Each edition passed 13 native
-miracle targeting, cancel and SP checks, including Rain in all six towns.
+PALACE MUSIC
+Clean USA and v1.5 traces identified three long synchronized rests in the
+original Palace theme. The edit shortens all three sets of rests without
+changing the notes, instruments or tempo. On both packaged editions,
+2700 sampled flight frames after cold Continue had at most 16 consecutive
+quiet frames, down from approximately 96 to 100. Earlier v1.6 runs also
+covered early-game and late-game battery saves. The trace measures the
+live sound-chip voice envelopes during flight.
 
-SPELL POINTS
-Both editions passed Mesen tilemap checks in free play, Build Mode and the
-native town menu. The displayed SP follows live RAM, including the change
-from 7 to 8 after a native kill. During the isolated construction test, the
-controller placed a road and both native road tile writes occurred at 0 SP.
+PROGRESSION AND PACKAGING
+Standard passed all 12 regional action-entry checks using staged
+eligibility, followed by native Fight, movement, jump, sword, and pause
+controls. A fresh game on the earlier v1.6 candidate cleared Fillmore
+Act I, sealed all four lairs, and grew the town to 242 residents. Its
+linked controller run continued on the rebuilt Standard candidate during
+Act II. It used the native tower retry, defeated Minotaur, returned to
+the temple with both acts cleared, and entered Bloodpool Act I. A
+separate earned checkpoint covered the final Death Heim boss, the
+farewell in all six towns, the credits, and the Professional marker.
+The Standard runs cover the opening and ending with separate gameplay
+checkpoints. The final build also passed 1,929 staged checks covering
+roads, bridges, lairs, story triggers, offerings, Angel behavior, and
+placement previews.
 
-SIM ONLY GROWTH
-A fresh Sim Only run started Fillmore with two settlers and zero growth
-credits after Purify Land. Native monster kills funded the first move-in,
-and Fillmore reached six residents with all four lairs open. The native
-action-score converter never ran during that test.
+Sim Only passed all 44 scripted progression checks on the packaged
+build. The tests cover both acts in every region, blocked and repeated
+Purify attempts, region emergence, and Death Heim. Staged pre-Purify
+eligibility isolates these transitions. The native farewell reached all
+six towns, the credits, and the terminal screen.
 
-An earned Northwall checkpoint exercised the native Bomb recovery after a
-Skull earthquake. Normal settlement resumed, all four lairs were sealed,
-and the town requested Act II with 934 growth credits in reserve. A separate
-no-item run reached its first household more slowly.
+Save migration isolation covered native 8 KiB saves and the extension
+checks. Both IPS files apply to the verified clean USA base and produce
+the candidate ROMs byte-for-byte. The eight repository tests passed.
 
-The Northwall recovery then accepted Purify Land, retained its growth credits
-and revealed Death Heim through the native announcement.
+ANGEL PATROL
+Both editions retain the wider patrol, distant threat detection, shared
+shot cooldowns, and offscreen arrows from v1.5. v1.6 can interrupt a
+routine chase when a monster threatens occupied homes. An active defensive
+pursuit keeps its target. Both builds passed five native-wrapper cases,
+including near and distant occupied houses, vacant houses, initial
+acquisition, and retaining an existing defensive target.
+The same prepared 113-home Kasandora layout exercised both editions
+in Mesen. The Angel patrolled X 74 to 438 and Y 140 to 470 with the camera
+stationary. The dragon fixture was acquired at frame 4 from 322 pixels
+away. The Angel defeated both the wounded and full-health dragon
+offscreen, preserving all 113 homes. The full-health fixture took three
+hits. The earlier v1.6 candidate landed two and lost one home.
+The separate cadence fixture now clears the full Angel work area before
+each case, so inherited town bounds cannot suppress pursuit shots.
 
-Sim Only passed 43 progression and eligibility fixtures plus the final
-farewell and credits. The first ending probe hit its wall-clock limit in the
-credits. The exact same ROM and fixture completed the second run with a higher
-emulator timeout, visiting all six towns in order before reaching the ending.
-Native Progress Log and cold Continue also passed for all twelve regional
-Purify Land clears and the first-home save case.
+All emulator checks used Mesen. The linked Standard campaign reached
+Bloodpool Act I. The remaining regional action stages had separate
+entry and controller checks. We used other existing saves for the
+reported layout issues.
 
-POPULATION CAPS
-Both editions reached the configured population caps using prepared late-game
-layouts with all four lairs sealed and zero remaining growth credits.
-Fillmore 922, Bloodpool 890, Kasandora 906, Aitos 754, Marahna 538, Northwall 650.
-Each town admitted twelve real households, played the original arrival sound
-each time, held the cap for three more hourglasses, then kept its population
-and layout after Progress Log, cold Continue and Observe People.
-
-Special thanks to kaine23 for being supportive and finding bugs.
+Special thanks to kaine23 for supporting SimRaiser and reporting bugs.

@@ -1,23 +1,24 @@
-SIMRAISER v1.5 BUG REPORT
+SIMRAISER v1.6 BUG REPORT
 
-KASANDORA PATROL COVERAGE
-In the earlier build, the Angel's patrol stayed close to the center of town
-and missed distant threats near occupied homes. The new routes use the area
-your homes occupy and can respond to threats farther out. In the prepared
-Kasandora test, the Angel patrolled the developed area and hit an offscreen
-dragon while the planner camera stayed put.
+SKY PALACE AFTER CONTINUE
+The flight view now builds its map from saved road edits and structure
+records before any town is observed. Save layouts in both editions were
+checked for roads, cleared tiles, house tiers, bridges, and production.
 
-ARROWS AND THE PLANNER CAMERA
-The original arrow lifetime used the visible viewport to retire a projectile.
-That could end a shot far from the player-controlled camera. Arrow range
-now follows the Angel and remains bounded.
+HOUSE APPEARANCE
+The finished art could use the last action's cached subtype instead of
+the saved house tier. Redraw now reads the actual record, and the House
+tool uses the same tier calculation for preview and placement.
 
-YELLOW MARKER IN THE TEMPLE
-The native targeting square could show up in the corner of temple dialogue.
-It now stays hidden during the temple conversation. Both editions passed
-the Fillmore temple, cursor return and Lightning and Rain targeting checks.
+FLIGHT MUSIC
+Three long synchronized rests in the native flight theme could sound like
+the music had dropped out. The rests are shorter in v1.6.
 
-See TESTING.txt for the exact scope and ROM checksums.
-Earlier fixes are documented in the v1.4 release.
+ANGEL TARGETING
+A routine chase could hold the Angel's attention while another monster
+approached homes. The Angel can now interrupt that chase to protect an
+occupied neighborhood, including a distant one in a wide town.
 
-Special thanks to kaine23 for being supportive and finding bugs.
+See TESTING.txt for the test scope and ROM checksums.
+
+Special thanks to kaine23 for supporting SimRaiser and reporting bugs.
