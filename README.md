@@ -67,3 +67,7 @@ Read the [v1.6 testing notes](TESTING.txt), [bug fixes](BUG_REPORT.txt) and [Sim
 Ready-to-copy forum posts are available for [Romhacking.net](forum_posts/romhacking_net_bbcode.txt) and [RetroGameTalk](forum_posts/retrogametalk_bbcode.txt).
 
 Special thanks to kaine23 for being supportive and finding bugs.
+
+---
+
+Unofficial fan project. Ownership, reuse and warranty: [legal notice](LEGAL.md)
